@@ -398,6 +398,26 @@ export const house = {
   imta: "The farm is an Integrated Multi Trophic Aqua Farm: species from different levels of the food chain grown side by side, so the by-products of one become food for another. Think of it as a natural recycling system.",
 };
 
+/**
+ * The two founders, side by side at the top of About us. The names and
+ * introductions are placeholders ("xxxxx") to be replaced with their
+ * own words; which founder is in which photograph is for them to say.
+ */
+export const founders = [
+  {
+    image: "/img/founder-beach.jpg",
+    alt: "One of the founders on the beach, windswept and smiling",
+    name: "xxxxx",
+    intro: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx.",
+  },
+  {
+    image: "/img/founder-boat.jpg",
+    alt: "One of the founders at the farm, in oilskins and gloves",
+    name: "xxxxx",
+    intro: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx.",
+  },
+];
+
 export const work = [
   { title: "Restaurants and chefs", body: "Supply for the menu, and a say in what the farm grows next.", subject: "Restaurants" },
   { title: "Fishmongers and shops", body: "Regular supply of oysters, mussels and kelp.", subject: "Retail" },
