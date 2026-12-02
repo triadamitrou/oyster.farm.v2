@@ -3,11 +3,10 @@ import { Opening, Title } from "./Bits";
 import Showcase from "./Showcase";
 import ProcessRail from "./ProcessRail";
 import { Reveal } from "./Reveal";
-import { lines, mailto, type Line } from "@/lib/site";
+import { mailto, type Line } from "@/lib/site";
 
 /** One template for the three lines: the product, then how it is grown. */
 export default function LinePage({ l }: { l: Line }) {
-  const others = lines.filter((x) => x.slug !== l.slug);
   return (
     <>
       {l.showcase ? (
@@ -66,26 +65,6 @@ export default function LinePage({ l }: { l: Line }) {
           </div>
         </section>
       ) : null}
-
-      <section className="bg-ivory">
-        <div className="u-wrap grid md:grid-cols-2">
-          {others.map((o, i) => (
-            <Link
-              key={o.slug}
-              href={`/${o.slug}/`}
-              className={`group flex items-center justify-between gap-6 border-ink/15 py-14 ${i === 0 ? "border-b md:border-b-0 md:border-r md:pr-10" : "md:pl-10"}`}
-            >
-              <span>
-                <span className="u-cap block text-bronze">{o.kicker}</span>
-                <span className="u-serif mt-3 block text-[clamp(2rem,4vw,3.2rem)]">{o.name}</span>
-              </span>
-              <span aria-hidden="true" className="u-serif text-3xl text-bronze transition-transform duration-700 group-hover:translate-x-2">
-                &rarr;
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
     </>
   );
 }

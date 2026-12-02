@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { lines, mailto, nav, site } from "@/lib/site";
+import { mailto, nav, site } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -18,13 +18,11 @@ export default function Footer() {
         <div>
           <p className="u-cap text-sand">The house</p>
           <ul className="mt-4 space-y-2 text-ivory/80 sm:mt-6 sm:space-y-3">
-            {lines.map((l) => (
-              <li key={l.slug}>
-                <Link href={`/${l.slug}/`} className="hover:text-ivory">
-                  {l.name}
-                </Link>
-              </li>
-            ))}
+            <li>
+              <Link href="/oysters/" className="hover:text-ivory">
+                Pacific Oysters
+              </Link>
+            </li>
             <li>
               <Link href="/shop/" className="hover:text-ivory">
                 Shop
@@ -35,7 +33,7 @@ export default function Footer() {
         <div>
           <p className="u-cap text-sand">Discover</p>
           <ul className="mt-4 space-y-2 text-ivory/80 sm:mt-6 sm:space-y-3">
-            {nav.slice(3).map((n) => (
+            {nav.slice(1).map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="hover:text-ivory">
                   {n.label}

@@ -50,9 +50,6 @@ export function mailto(subject?: string) {
 
 export const nav = [
   { label: "Oysters", href: "/oysters/" },
-  { label: "Mussels", href: "/mussels/" },
-  { label: "Kelp", href: "/kelp/" },
-  { label: "Recipes", href: "/recipes/" },
   { label: "Events", href: "/events/" },
   { label: "About us", href: "/about/" },
   { label: "Work with us", href: "/work-with-us/" },

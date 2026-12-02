@@ -70,9 +70,6 @@ export default function Page() {
               <Link href="/oysters/" className="u-btn">
                 The oysters
               </Link>
-              <Link href="/kelp/" className="u-btn">
-                The kelp
-              </Link>
             </div>
           </div>
         </div>

@@ -38,10 +38,10 @@ export default function Header() {
     };
   }, [open]);
 
-  // Only the home page and the three product pages open on a photograph.
+  // Only the home page and the oysters page open on a photograph.
   // Everywhere else the page starts ivory, so the header is dark from the top.
   const path = (pathname ?? "/").replace(/\/$/, "") || "/";
-  const overPhoto = ["/", "/oysters", "/mussels", "/kelp"].includes(path);
+  const overPhoto = ["/", "/oysters"].includes(path);
   const dark = (solid || !overPhoto) && !open;
 
   return (

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Arc, Photo, Title } from "@/components/Bits";
+import { Photo, Title } from "@/components/Bits";
 import { Reveal, Words } from "@/components/Reveal";
 import ValuesRail from "@/components/ValuesRail";
 import { events, house, lines, serving, site } from "@/lib/site";
@@ -24,7 +24,6 @@ export default function Home() {
         />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-night/35 to-night/50" />
         <div className="u-wrap relative">
-          <Arc className="mb-7 w-20 text-sand" />
           <Reveal as="p" mode="fade" className="u-cap text-sand">
             Portland Harbour, Jurassic Coast
           </Reveal>
@@ -81,8 +80,9 @@ export default function Home() {
                 <h2 className="u-serif mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">{l.name}</h2>
                 <p className="u-serif mt-2 text-[1.3rem] italic text-mute">{l.latin}</p>
                 <p className="mt-6 max-w-[40ch] text-[1.08rem] text-ink/75">{l.line}</p>
-                <Link href={`/${l.slug}/`} className="u-btn mt-9">
-                  The {l.slug === "kelp" ? "kelp" : l.slug}
+                {/* Only the oysters have a page of their own; the others go to the shop. */}
+                <Link href={l.slug === "oysters" ? "/oysters/" : `/shop/${l.slug}/`} className="u-btn mt-9">
+                  {l.slug === "oysters" ? "The oysters" : `Shop ${l.slug}`}
                 </Link>
               </div>
             </article>
@@ -105,11 +105,6 @@ export default function Home() {
                 <p className="mt-2 max-w-[32ch] text-ink/70">{s.body}</p>
               </Reveal>
             ))}
-          </div>
-          <div className="mt-14 text-center">
-            <Link href="/recipes/" className="u-btn">
-              Recipes and how to shuck
-            </Link>
           </div>
         </div>
       </section>
