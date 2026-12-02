@@ -1,9 +1,9 @@
-import Link from "next/link";
 import { Opening, Title } from "./Bits";
 import Showcase from "./Showcase";
 import ProcessRail from "./ProcessRail";
+import Descent from "./Descent";
 import { Reveal } from "./Reveal";
-import { mailto, type Line } from "@/lib/site";
+import type { Line } from "@/lib/site";
 
 /** One template for the three lines: the product, then how it is grown. */
 export default function LinePage({ l }: { l: Line }) {
@@ -15,39 +15,62 @@ export default function LinePage({ l }: { l: Line }) {
         <Opening cap={l.kicker} title={l.name} lede={l.line} image={l.image} alt={l.alt} />
       )}
 
-      <section id="more" className="scroll-mt-20 bg-ivory py-14 sm:py-36">
-        <div className="u-wrap grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <p className="u-serif text-[1.5rem] italic text-mute">{l.latin}</p>
-            <Reveal mode="rise" className="u-serif mt-6 text-[clamp(1.7rem,3vw,2.6rem)] leading-[1.25]">
-              {l.intro}
-            </Reveal>
-          </div>
-          <aside className="lg:col-span-4 lg:col-start-9">
-            {l.notes ? (
-              <dl className="border-t border-ink/15">
-                {l.notes.map((n) => (
-                  <div key={n.label} className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-4">
-                    <dt className="u-cap text-bronze">{n.label}</dt>
-                    <dd className="text-right">{n.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/shop/" className="u-btn">
-                Shop
-              </Link>
-              <a href={mailto(`${l.name}: trade enquiry`)} className="u-btn">
-                Trade
-              </a>
+      {/* The species in brief, then the spaces the farm will fill. */}
+      {l.species ? (
+        <section id="more" className="scroll-mt-20 bg-shell py-14 sm:py-36">
+          <div className="u-wrap">
+            <div className="grid gap-10 lg:grid-cols-12">
+              <Title cap={l.latin} title={l.species.title} arc className="lg:col-span-5" />
+              <div className="lg:col-span-6 lg:col-start-7">
+                <Reveal mode="rise" className="max-w-[52ch] text-[1.12rem] text-ink/80">
+                  {l.species.body}
+                </Reveal>
+                <Reveal mode="rise" delay={120} className="mt-10 border-t border-ink/15 pt-6">
+                  <p className="u-cap text-bronze">What makes ours special</p>
+                  <p className="mt-4 max-w-[52ch] text-ink/60">{l.species.special}</p>
+                </Reveal>
+              </div>
             </div>
-          </aside>
-        </div>
-      </section>
+            <p className="u-cap mt-14 text-bronze">Two sizes</p>
+            <div className="mt-5 grid gap-px bg-ink/15 md:grid-cols-2">
+              {l.species.sizes.map((c, i) => (
+                <Reveal key={c.name} mode="rise" delay={i * 120} className="bg-shell p-8 sm:p-10">
+                  <h3 className="u-serif text-[2rem]">{c.name}</h3>
+                  <p className="mt-4 text-ink/60">{c.body}</p>
+                  <p className="u-cap mt-7 text-bronze">Best for</p>
+                  <p className="mt-2 text-ink/60">{c.use}</p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* The process: a rail of small photographs with captions. */}
       <ProcessRail title={`${{ oysters: "Oyster", mussels: "Mussel", kelp: "Kelp" }[l.slug]} farming`} steps={l.steps} />
+
+      {/* The descent: the water deepens as the page scrolls and each layer of the farm surfaces in turn. */}
+      {l.grown ? <Descent {...l.grown} /> : null}
+
+      {l.nutrition ? (
+        <section className="bg-ivory py-14 sm:py-36">
+          <div className="u-wrap">
+            <div className="grid items-end gap-6 md:grid-cols-2">
+              <Title cap="Nutrition" title={l.nutrition.title} />
+              <p className="max-w-[44ch] text-[1.08rem] text-ink/75 md:justify-self-end">{l.nutrition.lede}</p>
+            </div>
+            <dl className="mt-12 grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-3">
+              {l.nutrition.items.map((n, i) => (
+                <Reveal key={n.name} mode="rise" delay={(i % 3) * 120} className="bg-ivory p-7 sm:p-9">
+                  <dt className="u-serif text-[1.9rem]">{n.name}</dt>
+                  <dd className="mt-3 text-ink/70">{n.body}</dd>
+                </Reveal>
+              ))}
+            </dl>
+            <p className="u-serif mt-12 text-center text-[clamp(1.6rem,3vw,2.4rem)] italic text-bronze">{l.nutrition.close}</p>
+          </div>
+        </section>
+      ) : null}
 
       {l.uses ? (
         <section className="bg-shell py-14 sm:py-36">

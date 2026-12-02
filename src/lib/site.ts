@@ -37,10 +37,16 @@
 
 export const site = {
   name: "Jurassic Seafarms",
-  tagline: "Finest quality oysters, Jurassic Coast, Dorset",
+  tagline: "Finest quality Oysters, Jurassic Coast, Dorset",
   farm: "Portland Harbour, Dorset",
   email: "hello@jurassicseafarms.co.uk",
-  registered: ["Lyndum House", "12 High Street", "Petersfield", "GU32 3JG"],
+  // Company details as shown on the Companies House register, read
+  // 2 December 2026. UK company websites must show the registered name,
+  // number, place of registration and registered office (the 2015
+  // Names and Trading Disclosures Regulations, regs 24 and 25). The
+  // farm's own site still shows an older Petersfield address: to confirm.
+  company: { name: "Jurassic Sea Farms Ltd", number: "11433409", registeredIn: "England and Wales" },
+  registered: ["Unit 10-11 Innovation Place", "Douglas Drive", "Godalming", "GU7 1JX"],
   since: 2022,
 };
 
@@ -53,6 +59,25 @@ export const nav = [
   { label: "Events", href: "/events/" },
   { label: "About us", href: "/about/" },
   { label: "Work with us", href: "/work-with-us/" },
+  { label: "Coming soon", href: "/coming-soon/" },
+];
+
+/* --------------------------------------------------------- coming soon */
+
+/** What is on its way, with the month or season it is due. Dates from the farm, December 2026. */
+export const comingSoon = [
+  {
+    key: "mussels",
+    when: "March 2027",
+    title: "Mussels",
+    body: "Mussels grown beside the Oysters in Portland Harbour, ready for the table from March 2027.",
+  },
+  {
+    key: "drop-boxes",
+    when: "Spring 2027",
+    title: "Drop boxes in Bath and Bristol",
+    body: "The farm is spreading out. New drop boxes are being set up in Bath and Bristol, bringing the harvest to two new cities.",
+  },
 ];
 
 /* ------------------------------------------------------------ products */
@@ -73,6 +98,12 @@ export type Line = {
   steps: Step[];
   /** Extra blocks, used by the kelp page for benefits and uses. */
   uses?: { title: string; body: string }[];
+  /** The species in brief, with spaces the farm will fill in its own words. */
+  species?: { title: string; body: string; special: string; sizes: { name: string; body: string; use: string }[] };
+  /** How the farm grows them: a space waiting on the farm's own account. */
+  grown?: { title: string; body: string; layers: { depth: string; title: string; body: string }[] };
+  /** Nutrition, placed near the foot of the page. */
+  nutrition?: { title: string; lede: string; items: { name: string; body: string }[]; close: string };
   /** A full-screen opening in place of the usual one: a line, its last words in italic. */
   showcase?: { image: string; alt: string; lead: string; em: string };
 };
@@ -85,14 +116,71 @@ export const lines: Line[] = [
     kicker: "The signature",
     line: "Grown large, in gin-clear water, beneath the cliffs of Portland.",
     intro:
-      "Premium, high-yield oysters, grown larger than usual in the sheltered water of Portland Harbour, using a system the farm developed for this one stretch of sea. No feed, no chemicals, no fresh water: they take everything they need from the tide, and leave the harbour cleaner for it.",
+      "Premium, high-yield Oysters, grown larger than usual in the sheltered water of Portland Harbour, using a system the farm developed for this one stretch of sea. No feed, no chemicals, no fresh water: they take everything they need from the tide, and leave the harbour cleaner for it.",
     image: "/img/oysters-pile.jpg",
     alt: "A heap of freshly lifted Pacific Oysters",
     showcase: {
       image: "/img/stock-oyster-plate.jpg",
-      alt: "Three opened oysters on a white plate with lemon, seen from above on a dark table",
-      lead: "An oyster worth",
+      alt: "Three opened Oysters on a white plate with lemon, seen from above on a dark table",
+      lead: "An Oyster worth",
       em: "the journey",
+    },
+    // The species paragraph is general knowledge about Crassostrea gigas.
+    // Every "xxxxx" is a space for the farm's own words.
+    species: {
+      title: "The Pacific Oyster",
+      body: "The Pacific Oyster, Crassostrea gigas, is a cupped Oyster: a deep, rounded lower shell with a frilled edge, holding a full, plump meat. It comes from the Pacific coast of Asia, is now the most widely farmed Oyster in the world, and can be enjoyed all year round. It is the one Oyster the farm grows.",
+      special: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx",
+      // The farm grows the Pacific oyster only, in a large and a small
+      // size. What sets each apart, and what each is best used for, is
+      // for the farm to write.
+      sizes: [
+        { name: "Large", body: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx", use: "xxxxx xxxxx xxxxx xxxxx xxxxx" },
+        { name: "Small", body: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx", use: "xxxxx xxxxx xxxxx xxxxx xxxxx" },
+      ],
+    },
+    grown: {
+      title: "Grown the farm's own way",
+      body: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx",
+      // The water column, top to bottom, in the farm's own sentences from
+      // jurassicseafarms.co.uk, each placed at the depth it describes.
+      layers: [
+        {
+          depth: "The surface",
+          title: "Gin-clear water",
+          body: "Our aquaculture system requires few resources and uses no chemicals, fertilisers or fresh water.",
+        },
+        {
+          depth: "The Oyster bags",
+          title: "Filtering",
+          body: "Oysters filter their food from the water, removing excess algae and other particles, improving water quality.",
+        },
+        {
+          depth: "The ropes beneath",
+          title: "Growing",
+          body: "Sugar Kelp benefits from the nutrients dropped by our shellfish. Seaweed sequesters carbon whilst providing a habitat for other species.",
+        },
+        {
+          depth: "All around it",
+          title: "Sheltering",
+          body: "Cleaner water enhances the growth of seagrass and larger seaweeds, in turn sheltering and feeding wide ecological communities.",
+        },
+      ],
+    },
+    // Nutrient wording follows the authorised health claims for each
+    // nutrient; to be checked by the farm before launch.
+    nutrition: {
+      title: "Health benefits",
+      lede: "Oysters are one of the most nutrient-rich foods from the sea, and low in calories.",
+      items: [
+        { name: "Zinc", body: "Among the richest natural sources of zinc, which contributes to the normal function of the immune system." },
+        { name: "Vitamin B12", body: "High in vitamin B12, which contributes to the reduction of tiredness and fatigue." },
+        { name: "Protein", body: "A lean source of protein, with very little fat." },
+        { name: "Omega-3", body: "A natural source of omega-3 fatty acids." },
+        { name: "Iron", body: "A source of iron, which contributes to the normal formation of red blood cells." },
+        { name: "Iodine", body: "A source of iodine, which contributes to normal thyroid function." },
+      ],
+      close: "And above all, a pleasure to enjoy.",
     },
     notes: [
       { label: "Grown", value: "Portland Harbour, Dorset" },
@@ -103,18 +191,18 @@ export const lines: Line[] = [
       {
         n: "I",
         title: "Seed",
-        body: "Young oysters arrive at the farm and go into mesh bags at the surface of the harbour.",
+        body: "Young Oysters arrive at the farm and go into mesh bags at the surface of the harbour.",
         image: "/img/oyster-bags.jpg",
       },
       {
         n: "II",
         title: "Grow",
-        body: "The bags float in long lines, turned by the tide. Each oyster filters its food from the water, clearing it as it goes.",
+        body: "The bags float in long lines, turned by the tide. Each Oyster filters its food from the water, clearing it as it goes.",
       },
       {
         n: "III",
         title: "Sort",
-        body: "Lifted and sorted by hand, so only the fullest, best-shaped oysters leave the farm under the name.",
+        body: "Lifted and sorted by hand, so only the fullest, best-shaped Oysters leave the farm under the name.",
         image: "/img/oysters-crate.jpg",
       },
       {
@@ -129,9 +217,9 @@ export const lines: Line[] = [
     name: "Mussels",
     latin: "Mytilus edulis",
     kicker: "The harbour's own",
-    line: "Rope-grown in the same clean water as the oysters.",
+    line: "Rope-grown in the same clean water as the Oysters.",
     intro:
-      "The farm's third line. Mussels, like oysters, feed only on what the tide brings them, and give the harbour back clearer water in return.",
+      "The farm's third line. Mussels, like Oysters, feed only on what the tide brings them, and give the harbour back clearer water in return.",
     image: null,
     alt: "",
     steps: [
@@ -146,19 +234,19 @@ export const lines: Line[] = [
     name: "Sugar Kelp",
     latin: "Saccharina latissima",
     kicker: "Grown alongside",
-    line: "Grown on ropes beneath the oysters, feeding on what they let fall.",
+    line: "Grown on ropes beneath the Oysters, feeding on what they let fall.",
     intro:
-      "Grown on ropes beneath the oyster bags, the Sugar Kelp benefits from the nutrients dropped by the shellfish, and gives small marine and juvenile species a place to live. A yellowish-brown blade, dimpled at the centre, wavy at the edge, with a subtly salty umami flavour.",
+      "Grown on ropes beneath the Oyster bags, the Sugar Kelp benefits from the nutrients dropped by the shellfish, and gives small marine and juvenile species a place to live. A yellowish-brown blade, dimpled at the centre, wavy at the edge, with a subtly salty umami flavour.",
     image: "/img/kelp-close.jpg",
     alt: "Sugar Kelp on its growing rope, close up",
     notes: [
-      { label: "Grown", value: "Beneath the oyster lines" },
+      { label: "Grown", value: "Beneath the Oyster lines" },
       { label: "Flavour", value: "Subtly salty, umami" },
       { label: "Rich in", value: "Iodine, trace minerals" },
     ],
     steps: [
-      { n: "I", title: "Seed", body: "Kelp is seeded onto ropes and set beneath the oyster bags.", image: "/img/kelp-rope.jpg" },
-      { n: "II", title: "Grow", body: "It feeds on the nutrients the oysters let fall, sequestering carbon as it grows." },
+      { n: "I", title: "Seed", body: "Kelp is seeded onto ropes and set beneath the Oyster bags.", image: "/img/kelp-rope.jpg" },
+      { n: "II", title: "Grow", body: "It feeds on the nutrients the Oysters let fall, sequestering carbon as it grows." },
       { n: "III", title: "Harvest", body: "Lifted from the water by hand, rope by rope.", image: "/img/kelp-harvest.jpg" },
       { n: "IV", title: "Land", body: "Brought ashore at Portland for the kitchen, the field and the lab." },
     ],
@@ -217,44 +305,14 @@ export const shop: { consumer: ShopItem[]; note: string } = {
       image: "/img/oysters-pile.jpg",
       alt: "Pacific Oysters, freshly lifted",
       grades: ["n°2", "n°3", "n°4"],
-      gradeNote: "The lower the number, the larger the oyster. n°3 is the classic size for the table.",
+      gradeNote: "The lower the number, the larger the Oyster. n°3 is the classic size for the table.",
       about: "Premium, high-yield Pacific Oysters, grown larger than usual in Portland Harbour and sorted by hand. Sold live, in the shell.",
       care: ["Keep cold, cup side down, under a damp cloth.", "Best eaten within a few days of collection.", "Open just before serving."],
       packs: [
-        { label: "Half dozen", detail: "6 oysters", price: null },
-        { label: "One dozen", detail: "12 oysters", price: null },
-        { label: "Two dozen", detail: "24 oysters", price: null },
-        { label: "Four dozen", detail: "48 oysters", price: null },
-      ],
-    },
-    {
-      key: "mussels",
-      kicker: "The harbour's own",
-      name: "Mussels",
-      line: "Rope-grown in the same clean water.",
-      image: null,
-      alt: "",
-      about: "Mussels grown in the same clean harbour water as the oysters. Sold live, by weight.",
-      care: ["Keep cold and cook within a day or two.", "Allow about 500 g a person as a main course.", "Discard any that stay closed after cooking."],
-      packs: [
-        { label: "1 kg", detail: "serves 2", price: null },
-        { label: "2 kg", detail: "serves 4", price: null },
-        { label: "5 kg", detail: "for a crowd", price: null },
-      ],
-    },
-    {
-      key: "kelp",
-      kicker: "Grown alongside",
-      name: "Sugar Kelp",
-      line: "Subtly salty, rich in iodine.",
-      about: "Sugar Kelp grown on ropes beneath the oyster lines, with a subtly salty umami flavour. A little goes a long way.",
-      care: ["Keep chilled and use within a few days.", "Ideal for soups, salads and stocks."],
-      image: "/img/kelp-rope.jpg",
-      alt: "Sugar Kelp on its rope",
-      packs: [
-        { label: "250 g", detail: "fresh", price: null },
-        { label: "500 g", detail: "fresh", price: null },
-        { label: "1 kg", detail: "fresh", price: null },
+        { label: "Half dozen", detail: "6 Oysters", price: null },
+        { label: "One dozen", detail: "12 Oysters", price: null },
+        { label: "Two dozen", detail: "24 Oysters", price: null },
+        { label: "Four dozen", detail: "48 Oysters", price: null },
       ],
     },
   ],
@@ -262,7 +320,7 @@ export const shop: { consumer: ShopItem[]; note: string } = {
 
 export const wholesale = {
   title: "For restaurants, fishmongers and shops",
-  body: "Regular supply of oysters, mussels and kelp from Portland Harbour, by arrangement with the farm.",
+  body: "Regular supply of Oysters, mussels and kelp from Portland Harbour, by arrangement with the farm.",
   points: [
     { title: "Standing orders", body: "Weekly or seasonal supply, agreed directly." },
     { title: "Grades to suit", body: "Sorted to the size the kitchen needs." },
@@ -273,9 +331,9 @@ export const wholesale = {
 /* -------------------------------------------------------------- serving */
 
 export const serving = [
-  { title: "Natural", body: "Nothing but the oyster. Perhaps a drop of lemon.", image: "/img/stock-natural.jpg", alt: "Opened oysters on a dark stone surface" },
-  { title: "Mignonette", body: "Shallot, red wine vinegar, cracked pepper.", image: "/img/stock-mignonette.jpg", alt: "A round platter of oysters with a bowl of mignonette at its centre" },
-  { title: "Gathered", body: "A platter on ice, and the table becomes an occasion.", image: "/img/stock-gathered.jpg", alt: "Rows of opened oysters on crushed ice" },
+  { title: "Natural", body: "Nothing but the Oyster. Perhaps a drop of lemon.", image: "/img/stock-natural.jpg", alt: "Opened Oysters on a dark stone surface" },
+  { title: "Mignonette", body: "Shallot, red wine vinegar, cracked pepper.", image: "/img/stock-mignonette.jpg", alt: "A round platter of Oysters with a bowl of mignonette at its centre" },
+  { title: "Gathered", body: "A platter on ice, and the table becomes an occasion.", image: "/img/stock-gathered.jpg", alt: "Rows of opened Oysters on crushed ice" },
 ];
 
 /* -------------------------------------------------------------- recipes */
@@ -285,25 +343,25 @@ export type Recipe = { slug: string; needs: string; image?: string; alt?: string
 export const recipes: Recipe[] = [
   {
     slug: "mignonette",
-    needs: "12 oysters",
+    needs: "12 Oysters",
     image: "/img/stock-plate-lemon.jpg",
     alt: "Oysters on a plate of ice with lemon, from above",
     title: "Oysters, shallot mignonette",
     line: "The classic, and still the best.",
     time: "10 minutes",
-    serves: "12 oysters",
+    serves: "12 Oysters",
     ingredients: ["12 Pacific Oysters", "1 banana shallot, very finely diced", "4 tbsp red wine vinegar", "Cracked black pepper", "Crushed ice, to serve"],
-    method: ["Stir the shallot into the vinegar with a good grind of pepper. Leave for ten minutes.", "Shuck the oysters, keeping the liquor in the shell.", "Set them on crushed ice and spoon a little mignonette over each."],
+    method: ["Stir the shallot into the vinegar with a good grind of pepper. Leave for ten minutes.", "Shuck the Oysters, keeping the liquor in the shell.", "Set them on crushed ice and spoon a little mignonette over each."],
   },
   {
     slug: "grilled",
-    needs: "12 oysters",
-    title: "Grilled oysters, kelp butter",
+    needs: "12 Oysters",
+    title: "Grilled Oysters, kelp butter",
     line: "Hot from the grill, the sea on top.",
     time: "20 minutes",
-    serves: "12 oysters",
+    serves: "12 Oysters",
     ingredients: ["12 Pacific Oysters", "100 g soft butter", "1 tbsp dried Sugar Kelp, finely crumbled", "1 lemon, zested", "1 garlic clove, grated"],
-    method: ["Beat the butter with the kelp, lemon zest and garlic.", "Shuck the oysters and leave them in the deep shell.", "Top each with butter and grill hard for 3 to 4 minutes, until bubbling."],
+    method: ["Beat the butter with the kelp, lemon zest and garlic.", "Shuck the Oysters and leave them in the deep shell.", "Top each with butter and grill hard for 3 to 4 minutes, until bubbling."],
   },
   {
     slug: "moules",
@@ -330,10 +388,10 @@ export const recipes: Recipe[] = [
 ];
 
 export const shuck = [
-  { title: "Hold", body: "Fold a cloth over the oyster, flat side up, hinge towards you. Hold it firm on the board." },
+  { title: "Hold", body: "Fold a cloth over the Oyster, flat side up, hinge towards you. Hold it firm on the board." },
   { title: "Find the hinge", body: "Work the tip of the knife into the hinge at a shallow angle. Don't force it." },
   { title: "Twist", body: "Turn the knife like a key. The shell will give with a small pop." },
-  { title: "Cut free", body: "Slide the blade along the top shell to cut the muscle, then under the oyster to free it. Keep the liquor." },
+  { title: "Cut free", body: "Slide the blade along the top shell to cut the muscle, then under the Oyster to free it. Keep the liquor." },
 ];
 
 /* --------------------------------------------------------------- events */
@@ -343,18 +401,18 @@ export const events = [
     key: "tasting",
     kicker: "At the table",
     title: "Oyster tasting",
-    body: "The farm's oysters opened to order and served on ice, for weddings, parties and private events.",
+    body: "The farm's Oysters opened to order and served on ice, for weddings, parties and private events.",
   },
   {
     key: "tours",
     kicker: "On the water",
     title: "Farm tours",
-    body: "Out across Portland Harbour to the lines themselves: see the oysters lifted, the kelp on its ropes, and taste them where they grow.",
+    body: "Out across Portland Harbour to the lines themselves: see the Oysters lifted, the kelp on its ropes, and taste them where they grow.",
     stills: [
       { src: "/img/stock-farm-1.jpg", alt: "Oyster racks at low tide with boats moored beyond" },
-      { src: "/img/stock-farm-2.jpg", alt: "Rows of oyster racks stretching out across a bay" },
-      { src: "/img/stock-farm-3.jpg", alt: "A tractor working among oyster racks at low tide" },
-      { src: "/img/stock-farm-4.jpg", alt: "A sheltered bay with oyster beds along the shore" },
+      { src: "/img/stock-farm-2.jpg", alt: "Rows of Oyster racks stretching out across a bay" },
+      { src: "/img/stock-farm-3.jpg", alt: "A tractor working among Oyster racks at low tide" },
+      { src: "/img/stock-farm-4.jpg", alt: "A sheltered bay with Oyster beds along the shore" },
     ],
   },
 ];
@@ -367,12 +425,12 @@ export const events = [
 export const inAction = {
   cap: "Oyster tasting",
   title: "In action",
-  body: "A few moments from the table: oysters on ice, opened and laid out to order.",
+  body: "A few moments from the table: Oysters on ice, opened and laid out to order.",
   clips: [
-    { src: "/video/action-1.mp4", poster: "/img/action-1.jpg", label: "An oyster being laid on crushed ice" },
-    { src: "/video/action-2.mp4", poster: "/img/action-2.jpg", label: "Hands arranging oysters on a plate of ice" },
-    { src: "/video/action-3.mp4", poster: "/img/action-3.jpg", label: "A plate of opened oysters with lemon, from above" },
-    { src: "/video/action-4.mp4", poster: "/img/action-4.jpg", label: "A plate of crushed ice with oysters behind" },
+    { src: "/video/action-1.mp4", poster: "/img/action-1.jpg", label: "An Oyster being laid on crushed ice" },
+    { src: "/video/action-2.mp4", poster: "/img/action-2.jpg", label: "Hands arranging Oysters on a plate of ice" },
+    { src: "/video/action-3.mp4", poster: "/img/action-3.jpg", label: "A plate of opened Oysters with lemon, from above" },
+    { src: "/video/action-4.mp4", poster: "/img/action-4.jpg", label: "A plate of crushed ice with Oysters behind" },
   ],
 };
 
@@ -417,7 +475,7 @@ export const founders = [
 
 export const work = [
   { title: "Restaurants and chefs", body: "Supply for the menu, and a say in what the farm grows next.", subject: "Restaurants" },
-  { title: "Fishmongers and shops", body: "Regular supply of oysters, mussels and kelp.", subject: "Retail" },
+  { title: "Fishmongers and shops", body: "Regular supply of Oysters, mussels and kelp.", subject: "Retail" },
   { title: "Ambassadors", body: "Chefs and makers who share the farm's way of doing things.", subject: "Ambassadors" },
   { title: "Kelp partners", body: "Food, agriculture, cosmetics and biomaterials.", subject: "Kelp" },
   { title: "Events", body: "Oyster tastings and farm tours.", subject: "Events" },

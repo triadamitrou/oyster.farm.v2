@@ -9,14 +9,14 @@ export default function Footer() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/img/logo-stacked-dark.png"
-            alt="Jurassic Seafarms, finest quality oysters, Jurassic Coast, Dorset"
+            alt="Jurassic Seafarms, finest quality Oysters, Jurassic Coast, Dorset"
             width={624}
             height={700}
             className="h-auto w-[7rem] sm:w-[12rem]"
           />
         </div>
         <div>
-          <p className="u-cap text-sand">The house</p>
+          <p className="u-cap text-sand">The farm</p>
           <ul className="mt-4 space-y-2 text-ivory/80 sm:mt-6 sm:space-y-3">
             <li>
               <Link href="/oysters/" className="hover:text-ivory">
@@ -48,14 +48,14 @@ export default function Footer() {
             {site.email}
           </a>
           <p className="mt-6 text-ivory/70">{site.farm}</p>
-          <address className="mt-4 text-[0.9rem] not-italic leading-relaxed text-ivory/50">
-            {site.registered.join(", ")}
-          </address>
         </div>
       </div>
       <div className="u-wrap mt-10 flex flex-col sm:mt-24 justify-between gap-3 border-t border-ivory/10 pt-8 text-[0.78rem] text-ivory/45 sm:flex-row">
-        <span>&copy; {site.name}</span>
-        <span className="u-cap text-[0.62rem] text-ivory/45">{site.tagline}</span>
+        <span>
+          &copy; {site.company.name}. Registered in {site.company.registeredIn}, company number {site.company.number}. Registered
+          office: {site.registered.join(", ")}.
+        </span>
+        <span className="u-cap shrink-0 text-[0.62rem] text-ivory/45">{site.tagline}</span>
       </div>
     </footer>
   );

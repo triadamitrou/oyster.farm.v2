@@ -35,7 +35,7 @@ export default function Home() {
           />
           <Reveal mode="rise" delay={600} className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/oysters/" className="u-btn u-btn--sand">
-              Discover our oysters
+              Discover our Oysters
             </Link>
             <Link href="/shop/" className="u-btn u-btn--light">
               Shop
@@ -48,7 +48,7 @@ export default function Home() {
       <section className="bg-ivory py-14 sm:py-40">
         <div className="u-wrap">
           <Reveal as="p" mode="fade" className="u-cap text-bronze">
-            The house
+            The farm
           </Reveal>
           <Words
             as="p"
@@ -60,7 +60,7 @@ export default function Home() {
       </section>
 
       {/* 3. Three lines: one row each, alternating. */}
-      <section aria-label="What the house grows" className="bg-ivory pb-14 sm:pb-40">
+      <section aria-label="What the farm grows" className="bg-ivory pb-14 sm:pb-40">
         <div className="u-wrap">
           <div className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:gap-36 md:overflow-visible md:px-0">
           {lines.map((l, i) => (
@@ -80,10 +80,16 @@ export default function Home() {
                 <h2 className="u-serif mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">{l.name}</h2>
                 <p className="u-serif mt-2 text-[1.3rem] italic text-mute">{l.latin}</p>
                 <p className="mt-6 max-w-[40ch] text-[1.08rem] text-ink/75">{l.line}</p>
-                {/* Only the oysters have a page of their own; the others go to the shop. */}
-                <Link href={l.slug === "oysters" ? "/oysters/" : `/shop/${l.slug}/`} className="u-btn mt-9">
-                  {l.slug === "oysters" ? "The oysters" : `Shop ${l.slug}`}
-                </Link>
+                {/* Only the oysters have a page of their own; mussels are on their way; kelp has no page or shop entry. */}
+                {l.slug === "oysters" ? (
+                  <Link href="/oysters/" className="u-btn mt-9">
+                    The Oysters
+                  </Link>
+                ) : l.slug === "mussels" ? (
+                  <Link href="/coming-soon/" className="u-btn mt-9">
+                    Coming March 2027
+                  </Link>
+                ) : null}
               </div>
             </article>
           ))}

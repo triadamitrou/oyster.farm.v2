@@ -6,11 +6,11 @@ import { Reveal } from "@/components/Reveal";
 import { BasketLink } from "@/components/ShopBits";
 import { mailto, shop, wholesale } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Shop", description: "Oysters, mussels and Sugar Kelp from Portland Harbour, for the table and for the trade." };
+export const metadata: Metadata = { title: "Shop", description: "Pacific Oysters from Portland Harbour, for the table and for the trade." };
 
 /**
- * The shop is a short list: three products, each a photograph and a
- * name that open that product's own page. Choosing size and quantity
+ * The shop is a short list: each product is a photograph and a
+ * name that opens its own page. Choosing size and quantity
  * happens there, not here.
  */
 export default function Page() {
@@ -26,7 +26,7 @@ export default function Page() {
           </div>
 
           {/* Box widgets: a small photograph, the name and the range, in a frame. */}
-          <ul className="mx-auto mt-8 grid max-w-[62rem] gap-4 sm:mt-12 sm:grid-cols-3 sm:gap-6">
+          <ul className={`mx-auto mt-8 grid gap-4 sm:mt-12 sm:gap-6 ${shop.consumer.length === 1 ? "max-w-[22rem]" : shop.consumer.length === 2 ? "max-w-[42rem] sm:grid-cols-2" : "max-w-[62rem] sm:grid-cols-3"}`}>
             {shop.consumer.map((it, i) => (
               <Reveal as="li" key={it.key} mode="rise" delay={i * 100}>
                 <Link

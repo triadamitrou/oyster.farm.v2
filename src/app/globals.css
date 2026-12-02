@@ -129,6 +129,19 @@ body {
     padding-bottom: 3px;
     transition: background-size 600ms var(--ease-out-expo);
   }
+  /* Menu links: a thin line that draws in under the word on hover. */
+  .u-under {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    padding-bottom: 5px;
+    transition: background-size 500ms var(--ease-out-expo), opacity 300ms;
+  }
+  .u-under:hover,
+  .u-under:focus-visible,
+  a:hover > .u-under,
+  a:focus-visible > .u-under {
+    background-size: 100% 1px;
+  }
+
   .u-link:hover {
     background-size: 0% 1px;
     background-position: 100% 100%;
@@ -277,6 +290,11 @@ a:hover > [data-reveal="tile"].is-in img {
 }
 .site-header[data-solid="false"] {
   color: var(--color-ivory);
+}
+/* Over a photograph the current page is marked in sand: bronze is too
+   dark to read there. */
+.site-header[data-solid="false"] [aria-current="page"] {
+  color: var(--color-sand);
 }
 
 /* ------------------------------------------------------------- drift */

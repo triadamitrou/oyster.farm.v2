@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Photo, Title } from "@/components/Bits";
+import { Arc, Photo, Title } from "@/components/Bits";
 import { Reveal, Words } from "@/components/Reveal";
 import ValuesRail from "@/components/ValuesRail";
 import { founders, house, site } from "@/lib/site";
@@ -38,37 +38,46 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="bg-ivory py-14 sm:py-40">
-        <div className="u-wrap grid gap-14 lg:grid-cols-12">
-          <div className="lg:col-span-6">
+      {/* After the wide opening the page narrows: words and pictures held
+          in one column down the middle of the screen. */}
+      <section className="bg-ivory py-14 sm:py-36">
+        <div className="u-wrap">
+          <div className="mx-auto max-w-[44rem] text-center">
+            <Arc className="mx-auto mb-6 w-14 text-bronze" />
             <Words
               as="h2"
               text="Part of the change, not the problem."
-              className="u-serif text-[clamp(2.6rem,5.6vw,5rem)] italic"
+              className="u-serif text-[clamp(2.4rem,5vw,4.2rem)] italic"
             />
-            <Reveal mode="rise" className="mt-8 max-w-[48ch] text-[1.08rem] text-ink/75">
+            <Reveal mode="rise" className="mx-auto mt-8 max-w-[50ch] text-[1.08rem] text-ink/75">
               {house.turn}
             </Reveal>
+            <Photo
+              src="/img/founders-boat.jpg"
+              alt="Lydia and Andy heading out across the harbour on the farm boat"
+              ratio="aspect-square"
+              sizes="(min-width:768px) 28rem, 100vw"
+              className="mx-auto mt-12 max-w-[28rem]"
+            />
           </div>
-          <Photo
-            src="/img/founders-boat.jpg"
-            alt="Lydia and Andy heading out across the harbour on the farm boat"
-            ratio="aspect-square"
-            sizes="(min-width:1024px) 40vw, 100vw"
-            className="lg:col-span-5 lg:col-start-8"
-          />
         </div>
       </section>
 
       <section className="bg-shell py-14 sm:py-36">
-        <div className="u-wrap grid items-center gap-12 md:grid-cols-2">
-          <Photo src="/img/kelp-pontoon.jpg" alt="The farm boat at the pontoon, loaded with kelp" ratio="aspect-[4/5]" />
-          <div>
-            <Title cap="How the farm works" title="A natural recycling system" arc />
-            <p className="mt-8 max-w-[46ch] text-[1.08rem] text-ink/75">{house.imta}</p>
-            <div className="mt-9 flex flex-wrap gap-3">
+        <div className="u-wrap">
+          <div className="mx-auto max-w-[44rem] text-center">
+            <Photo
+              src="/img/kelp-pontoon.jpg"
+              alt="The farm boat at the pontoon, loaded with kelp"
+              ratio="aspect-[4/5]"
+              sizes="(min-width:768px) 24rem, 100vw"
+              className="mx-auto max-w-[24rem]"
+            />
+            <Title cap="How the farm works" title="A natural recycling system" className="mt-12" />
+            <p className="mx-auto mt-8 max-w-[50ch] text-[1.08rem] text-ink/75">{house.imta}</p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
               <Link href="/oysters/" className="u-btn">
-                The oysters
+                The Oysters
               </Link>
             </div>
           </div>
