@@ -192,8 +192,8 @@ export const lines: Line[] = [
         },
         {
           depth: "The Oyster bags",
-          title: "Filtering",
-          body: "Oysters filter their food from the water, removing excess algae and other particles, improving water quality.",
+          title: "Natural filtration",
+          body: "As natural filter feeders, Oysters draw water through their gills, capturing microscopic food and removing excess algae and particles, improving water quality. It is a remarkable process that connects every Oyster to the waters in which it grows.",
         },
         {
           depth: "All around it",
