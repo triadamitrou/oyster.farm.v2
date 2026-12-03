@@ -2,6 +2,7 @@ import { Opening, Title } from "./Bits";
 import Showcase from "./Showcase";
 import ProcessRail from "./ProcessRail";
 import Descent from "./Descent";
+import Serving from "./Serving";
 import { Reveal } from "./Reveal";
 import type { Line } from "@/lib/site";
 
@@ -74,6 +75,9 @@ export default function LinePage({ l }: { l: Line }) {
           </div>
         </section>
       ) : null}
+
+      {/* Three ways to enjoy them, shared with the home page. */}
+      {l.slug === "oysters" ? <Serving /> : null}
 
       {l.uses ? (
         <section className="bg-shell py-14 sm:py-36">
