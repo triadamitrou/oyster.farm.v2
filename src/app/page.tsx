@@ -63,8 +63,8 @@ export default function Home() {
       <section aria-label="What the farm grows" className="bg-ivory pb-14 sm:pb-40">
         <div className="u-wrap">
           <div className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:gap-36 md:overflow-visible md:px-0">
-          {lines.filter((l) => l.slug !== "kelp").map((l, i) => (
-            <article key={l.slug} className="grid w-[80vw] shrink-0 snap-start content-start items-center gap-6 md:w-auto md:grid-cols-12 md:gap-14">
+          {lines.filter((l) => l.slug === "oysters").map((l, i) => (
+            <article key={l.slug} className="grid w-full shrink-0 snap-start content-start items-center gap-6 md:w-auto md:grid-cols-12 md:gap-14">
               <Photo
                 src={l.image}
                 alt={l.alt}

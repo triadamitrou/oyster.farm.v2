@@ -60,7 +60,7 @@ export default function Header() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-8 xl:flex">
+        <nav aria-label="Main" className="ml-auto hidden items-center gap-8 xl:flex">
           {nav.map((n) => (
             <Link
               key={n.href}
