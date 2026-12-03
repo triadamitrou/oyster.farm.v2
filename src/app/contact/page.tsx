@@ -83,32 +83,24 @@ export default function Page() {
 
       <section aria-labelledby="map-title" className="bg-night py-14 text-ivory sm:py-24">
         <div className="u-wrap">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
             <div>
               <p className="u-cap text-sand">Find the farm</p>
               <h2 id="map-title" className="u-serif mt-4 text-[clamp(2.2rem,4.6vw,3.6rem)]">
                 The farm and <em className="italic">collection point</em>
               </h2>
+              <p className="mt-5 text-[1.08rem] text-ivory/75">{site.farm}</p>
             </div>
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open in Google Maps, opens in a new tab"
-              className="u-btn u-btn--light"
-            >
-              Open in Google Maps
-            </a>
-          </div>
-          <div className="relative mt-10 aspect-[4/5] overflow-hidden border border-ivory/15 sm:aspect-[16/8]">
-            <iframe
-              title={`Map showing ${site.farm}`}
-              src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=13&output=embed`}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-              className="absolute inset-0 h-full w-full border-0"
-            />
+            <div className="relative aspect-[4/3] w-full max-w-[30rem] overflow-hidden rounded-3xl border border-ivory/15 md:justify-self-end">
+              <iframe
+                title={`Map showing ${site.farm}`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=12&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+                className="absolute inset-0 h-full w-full border-0"
+              />
+            </div>
           </div>
         </div>
       </section>
