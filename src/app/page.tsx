@@ -143,7 +143,7 @@ export default function Home() {
           </h2>
         </div>
         <ul className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2 [scrollbar-width:none] sm:mt-14 sm:gap-5 md:mx-auto md:grid md:max-w-[90rem] md:grid-cols-3 md:overflow-visible [&::-webkit-scrollbar]:hidden">
-          {comingSoon.map((c, i) => (
+          {comingSoon.filter((c) => c.key in next).map((c, i) => (
             <Reveal as="li" key={c.key} mode="rise" delay={i * 140} className="w-[72vw] shrink-0 snap-start md:w-auto">
               <Link href="/coming-soon/" className="group block">
                 <div className="relative aspect-[3/4] overflow-hidden">

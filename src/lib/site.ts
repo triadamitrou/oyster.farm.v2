@@ -141,6 +141,13 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
       },
     ],
   },
+  // No date yet: further ahead than the rest, so it closes the timeline.
+  {
+    key: "scallops",
+    when: "In the future",
+    title: "Scallop cultivation",
+    body: "Looking further ahead, we are exploring the cultivation of scallops alongside our Oysters and mussels. Plans are at an early stage, and we will share more as they develop.",
+  },
 ];
 
 /* ------------------------------------------------------------ products */
