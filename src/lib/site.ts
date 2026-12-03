@@ -93,10 +93,10 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
     key: "experiences",
     when: "Summer 2027",
     title: "Tours and Oyster experiences",
-    body: "Out across Portland Harbour to the lines themselves, and the farm's Oysters opened to order and served on ice for weddings, parties and private events.",
+    body: "Discover our farm on the waters of Portland Harbour or bring a taste of the coast to your private event with freshly shucked Oysters served on ice.",
     points: [
       "Guided farm tours.",
-      "Oyster tasting experiences.",
+      "Private Oyster tasting experiences.",
       "Opportunities to learn about sustainable marine farming.",
       "Behind-the-scenes insights into Oyster cultivation and harvesting.",
       "Opportunities to experience Oysters directly from the farm.",
@@ -108,7 +108,6 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
     title: "Expanding into Bristol and Bath",
     body: "We are looking to spread beyond Dorset, with plans to bring our Oysters to Bristol and Bath through new locations, events and experiences.",
     points: [
-      "Bringing Jurassic Seafarms Oysters to new locations.",
       "Potential Oyster tasting events and pop-ups.",
       "Potential collaborations with local hospitality and drinks businesses.",
       "Future click-and-collect locations.",
@@ -489,6 +488,15 @@ export const house = {
   lede: "Two people committed to finding another way to produce food, whilst helping to mitigate climate change.",
   turn: "Their backgrounds are not in aquaculture, but they took the brave step of taking over Jurassic Seafarms in 2022, because they wanted to be part of the change, not the problem.",
   imta: "The farm is an Integrated Multi Trophic Aqua Farm: species from different levels of the food chain grown side by side, so the by-products of one become food for another. Think of it as a natural recycling system.",
+  // The farm's own words, from the home page of jurassicseafarms.co.uk (read 3 December 2026).
+  goals: {
+    title: "We work with the United Nations Sustainable Development Goals in mind",
+    body: [
+      "In 2015, the United Nations member states adopted 17 goals to drive the world towards a sustainable future.",
+      "These goals are an urgent call to action for all countries to create a global partnership and a blueprint for peace and prosperity, for both people and the planet.",
+      "As a small business, we are but a drop in the ocean. But many drops make up an ocean and we all have a part to play in bringing the Sustainable Development Goals into reality.",
+    ],
+  },
 };
 
 /**

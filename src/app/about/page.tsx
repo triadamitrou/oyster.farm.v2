@@ -85,6 +85,22 @@ export default function Page() {
           </div>
         </div>
       </section>
+
+      {/* The farm's own statement on the UN goals, taken from its current website. */}
+      <section className="bg-ivory py-14 sm:py-32">
+        <div className="u-wrap">
+          <div className="mx-auto max-w-[44rem] text-center">
+            <Arc className="mx-auto mb-6 w-14 text-bronze" />
+            <p className="u-cap text-bronze">Sustainability</p>
+            <Words as="h2" text={house.goals.title} className="u-serif mt-5 text-[clamp(2rem,4.2vw,3.4rem)]" />
+            {house.goals.body.map((p, i) => (
+              <Reveal key={p} mode="rise" delay={i * 100} className="mx-auto mt-6 max-w-[54ch] text-[1.08rem] text-ink/75">
+                {p}
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
     </>
   );
 }
