@@ -115,8 +115,8 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
         n: "I",
         label: "Farm tours",
         title: "Behind the scenes.",
-        image: "/img/founders-boat.jpg",
-        alt: "Lydia and Andy heading out across the harbour on the farm boat",
+        image: "/img/ref-farm-tour.jpg",
+        alt: "An Oyster farmer lifting a net of Oysters aboard a boat",
         points: [
           "Behind-the-scenes insights into Oyster cultivation and harvesting.",
           "Opportunities to learn about sustainable marine farming.",
@@ -127,8 +127,8 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
         n: "II",
         label: "Oyster tastings",
         title: "At the table.",
-        image: "/img/action-3.jpg",
-        alt: "A plate of opened Oysters with lemon, from above",
+        image: "/img/ref-tasting.jpg",
+        alt: "Oysters on ice with two glasses of sparkling wine, a hand squeezing lemon over them",
         points: ["Private Oyster tasting experiences.", "Freshly shucked Oysters, served on ice."],
       },
       {
