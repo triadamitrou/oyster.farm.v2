@@ -81,31 +81,38 @@ export const nav = [
 
 /* --------------------------------------------------------- coming soon */
 
-/** What is on its way, with the month or season it is due. Dates from the farm, December 2026. */
-export const comingSoon = [
+/** What is on its way, with the season it is due. Dates and points from the farm, December 2026. */
+export const comingSoon: { key: string; when: string; title: string; body: string; points?: string[] }[] = [
   {
     key: "mussels",
-    when: "March 2027",
-    title: "Mussels",
-    body: "Mussels grown beside the Oysters in Portland Harbour, ready for the table from March 2027.",
-  },
-  {
-    key: "drop-boxes",
     when: "Spring 2027",
-    title: "Drop boxes in Bath and Bristol",
-    body: "The farm is spreading out. New drop boxes are being set up in Bath and Bristol, bringing the harvest to two new cities.",
+    title: "Mussels",
+    body: "Naturally grown beneath the surface, our mussels will complement our Oyster farm, making greater use of the water column and contributing to a diverse marine environment.",
   },
   {
-    key: "tasting",
-    when: "xxxxx",
-    title: "Oyster tasting",
-    body: "The farm's Oysters opened to order and served on ice, for weddings, parties and private events.",
+    key: "experiences",
+    when: "Summer 2027",
+    title: "Tours and Oyster experiences",
+    body: "Out across Portland Harbour to the lines themselves, and the farm's Oysters opened to order and served on ice for weddings, parties and private events.",
+    points: [
+      "Guided farm tours.",
+      "Oyster tasting experiences.",
+      "Opportunities to learn about sustainable marine farming.",
+      "Behind-the-scenes insights into Oyster cultivation and harvesting.",
+      "Opportunities to experience Oysters directly from the farm.",
+    ],
   },
   {
-    key: "tours",
-    when: "xxxxx",
-    title: "Farm tours",
-    body: "Out across Portland Harbour to the lines themselves: see the Oysters lifted, the kelp on its ropes, and taste them where they grow.",
+    key: "bristol-bath",
+    when: "Spring 2027",
+    title: "Expanding into Bristol and Bath",
+    body: "We are looking to spread beyond Dorset, with plans to bring our Oysters to Bristol and Bath through new locations, events and experiences.",
+    points: [
+      "Bringing Jurassic Seafarms Oysters to new locations.",
+      "Potential Oyster tasting events and pop-ups.",
+      "Potential collaborations with local hospitality and drinks businesses.",
+      "Future click-and-collect locations.",
+    ],
   },
 ];
 
@@ -193,15 +200,23 @@ export const lines: Line[] = [
     },
     // Nutrient wording follows the authorised health claims for each
     // nutrient; to be checked by the farm before launch.
+    // Wording kept to the nutrition and health claims allowed in Great
+    // Britain (retained Regulation 1924/2006 Annex and Regulation 432/2012),
+    // checked 3 December 2026 against published figures for raw oysters
+    // (McCance and Widdowson 2021, generic "oysters, raw"; USDA for Pacific).
+    // Those are database figures, not an analysis of this farm's Oysters:
+    // the farm should confirm against its own lab results before launch.
+    // "Low in calories" was removed: the rule is 40 kcal per 100 g or less,
+    // and raw oysters are about 65 to 81 kcal.
     nutrition: {
       title: "Health benefits",
-      lede: "Oysters are one of the most nutrient-rich foods from the sea, and low in calories.",
+      lede: "Oysters are naturally high in protein and low in fat, and a source of several vitamins and minerals.",
       items: [
-        { name: "Zinc", body: "Among the richest natural sources of zinc, which contributes to the normal function of the immune system." },
-        { name: "Vitamin B12", body: "High in vitamin B12, which contributes to the reduction of tiredness and fatigue." },
-        { name: "Protein", body: "A lean source of protein, with very little fat." },
+        { name: "Zinc", body: "Naturally high in zinc, which contributes to the normal function of the immune system." },
+        { name: "Vitamin B12", body: "Naturally high in vitamin B12, which contributes to the reduction of tiredness and fatigue." },
+        { name: "Protein", body: "Naturally high in protein and low in fat." },
         { name: "Omega-3", body: "A natural source of omega-3 fatty acids." },
-        { name: "Iron", body: "A source of iron, which contributes to the normal formation of red blood cells." },
+        { name: "Iron", body: "A source of iron, which contributes to the normal formation of red blood cells and haemoglobin." },
         { name: "Iodine", body: "A source of iodine, which contributes to normal thyroid function." },
       ],
       close: "And above all, a pleasure to enjoy.",

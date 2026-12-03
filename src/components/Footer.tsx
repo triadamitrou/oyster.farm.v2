@@ -55,7 +55,12 @@ export default function Footer() {
           &copy; {site.company.name}. Registered in {site.company.registeredIn}, company number {site.company.number}. Registered
           office: {site.registered.join(", ")}.
         </span>
-        <span className="u-cap shrink-0 text-[0.62rem] text-ivory/45">{site.tagline}</span>
+        <span className="shrink-0 sm:text-right">
+          <span className="u-cap block text-[0.62rem] text-ivory/45">{site.tagline}</span>
+          <a href="https://www.solase.co.uk/" target="_blank" rel="noopener noreferrer" aria-label="Website designed by Solase Studios, opens in a new tab" className="mt-2 inline-block hover:text-ivory">
+            Website designed by <span className="underline underline-offset-4">Solase Studios</span>
+          </a>
+        </span>
       </div>
     </footer>
   );

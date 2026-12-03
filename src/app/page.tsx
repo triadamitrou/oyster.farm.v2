@@ -87,7 +87,7 @@ export default function Home() {
                   </Link>
                 ) : l.slug === "mussels" ? (
                   <Link href="/coming-soon/" className="u-btn mt-9">
-                    Coming March 2027
+                    Coming spring 2027
                   </Link>
                 ) : null}
               </div>
