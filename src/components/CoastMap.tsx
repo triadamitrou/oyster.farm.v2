@@ -11,8 +11,8 @@ const SOUTH =
 const CHANNEL =
   "M0 232L35 232L74 245L128 232L164 219L155 183L169 172L202 133L226 112L245 107L256 82L265 64L300 21L314 0L284 0L254 52L205 82L169 90L117 125L117 150L90 155L55 159L0 150Z";
 const ROUTES = [
-  { id: "cm-r1", d: "M318 503Q226 330 275 129" },
-  { id: "cm-r2", d: "M318 503Q396 340 338 159" },
+  { id: "cm-r1", d: "M318 503Q226 330 275 129", colour: "stroke-navy", delay: 200 },
+  { id: "cm-r2", d: "M318 503Q396 340 338 159", colour: "stroke-bronze", delay: 900 },
 ];
 const PLACES = [
   { x: 275, y: 129, name: "Bristol", lx: 259, ly: 124, anchor: "end" as const },
@@ -27,7 +27,7 @@ export default function CoastMap({ className = "" }: { className?: string }) {
         <defs>
           {ROUTES.map((r) => (
             <mask key={r.id} id={r.id} maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="580">
-              <path d={r.d} stroke="#fff" strokeWidth="8" pathLength={1} className="cm-draw" />
+              <path d={r.d} stroke="#fff" strokeWidth="12" pathLength={1} className="cm-draw" style={{ transitionDelay: `${r.delay}ms` }} />
             </mask>
           ))}
         </defs>
@@ -58,11 +58,11 @@ export default function CoastMap({ className = "" }: { className?: string }) {
 
         {/* The routes, dashed, shown through a mask that draws along them. */}
         {ROUTES.map((r) => (
-          <path key={r.id} d={r.d} mask={`url(#${r.id})`} className="stroke-slate" strokeWidth="2.4" strokeDasharray="7 8" strokeLinecap="round" />
+          <path key={r.id} d={r.d} mask={`url(#${r.id})`} className={r.colour} strokeWidth="4.5" strokeDasharray="10 11" strokeLinecap="round" />
         ))}
 
         {PLACES.map((p, i) => (
-          <g key={p.name} className="cm-place" style={{ transitionDelay: `${i === 2 ? 0 : 1100 + i * 250}ms` }}>
+          <g key={p.name} className="cm-place" style={{ transitionDelay: `${i === 2 ? 0 : 3200 + i * 700}ms` }}>
             <circle cx={p.x} cy={p.y} r="13" className="fill-navy/15" />
             <circle cx={p.x} cy={p.y} r="6" className="fill-navy" />
             <text x={p.lx} y={p.ly} textAnchor={p.anchor} className="cm-name">
