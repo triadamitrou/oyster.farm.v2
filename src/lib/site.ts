@@ -117,7 +117,7 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
 
 /* ------------------------------------------------------------ products */
 
-export type Step = { n: string; title: string; body: string; image?: string };
+export type Step = { n: string; title: string; sub?: string; body: string; note?: string; image?: string };
 
 export type Line = {
   slug: "oysters" | "mussels" | "kelp";
@@ -131,6 +131,10 @@ export type Line = {
   alt: string;
   notes?: { label: string; value: string }[];
   steps: Step[];
+  /** A few lines above the process rail. */
+  processIntro?: string;
+  /** A closing card for the process rail: a photograph and a link. */
+  processEnd?: { image: string; alt: string; label: string; href: string };
   /** Extra blocks, used by the kelp page for benefits and uses. */
   uses?: { title: string; body: string }[];
   /** The species in brief, with spaces the farm will fill in its own words. */
@@ -226,30 +230,48 @@ export const lines: Line[] = [
       { label: "Character", value: "Large, full, high yield" },
       { label: "Season", value: "Ask the farm" },
     ],
+    // The process wording is the studio's draft of 3 December 2026 for the
+    // farm to approve. A "note" is a question for the farm, shown in red
+    // on the page until it is answered, then deleted.
+    processIntro:
+      "Every Oyster begins small. Shaped by the waters of Portland Harbour, nurtured by nature and cared for by hand, each follows a journey from the sea to your table.",
     steps: [
       {
         n: "I",
         title: "Seed",
-        body: "Young Oysters arrive at the farm and go into mesh bags at the surface of the harbour.",
+        sub: "Small beginnings.",
+        body: "Our journey begins with young Oysters, sourced from specialist nurseries and introduced to the sheltered waters of Portland Harbour.",
         image: "/img/oyster-bags.jpg",
       },
       {
         n: "II",
         title: "Grow",
-        body: "The bags float in long lines, turned by the tide.",
+        sub: "Shaped by the sea.",
+        body: "Suspended beneath the surface, our Oysters grow in permanently submerged waters, feeding naturally on the nutrients carried by the tides. No artificial feed, just the richness of the marine environment.",
+        note: "(Explain what makes their farming method different from conventional Oyster farms.)",
       },
       {
         n: "III",
-        title: "Sort",
-        body: "Lifted and sorted by hand, so only the fullest, best-shaped Oysters leave the farm under the name.",
-        image: "/img/oysters-crate.jpg",
+        title: "Tend",
+        sub: "Care in every detail.",
+        body: "Throughout their growth, our Oysters are carefully monitored and tended by hand. Time, patience and attention to detail are at the heart of everything we do.",
       },
       {
         n: "IV",
+        title: "Sort",
+        sub: "Selected by hand.",
+        body: "As our Oysters mature, they are individually sorted and graded by size, ensuring that each Oyster meets the standards we hold ourselves to.",
+        image: "/img/oysters-crate.jpg",
+      },
+      {
+        n: "V",
         title: "Harvest",
-        body: "Brought ashore at Portland and made ready for the table.",
+        sub: "From our waters to your table.",
+        body: "When ready, our Oysters are harvested from Portland Harbour and carefully prepared for their onward journey, bringing a fresh taste of the Dorset coast to your table.",
       },
     ],
+    // The last card of the process rail: the finished Oysters and a way to buy them.
+    processEnd: { image: "/img/stock-gathered.jpg", alt: "Rows of opened Oysters on crushed ice", label: "Shop our Oysters", href: "/shop/" },
   },
   {
     slug: "mussels",
