@@ -30,7 +30,7 @@ const jost = localFont({
 
 export const metadata: Metadata = {
   title: { default: "Jurassic Seafarms | Oysters of the Jurassic Coast", template: "%s | Jurassic Seafarms" },
-  description: `${site.tagline}. Oysters, mussels and Sugar Kelp grown in Portland Harbour.`,
+  description: `${site.tagline}. Grown in Portland Harbour.`,
   // Mock-up: kept out of search.
   robots: { index: false, follow: false },
 };
