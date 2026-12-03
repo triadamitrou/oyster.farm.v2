@@ -90,6 +90,17 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
     body: "Naturally grown beneath the surface, our mussels will complement our Oyster farm, making greater use of the water column and contributing to a diverse marine environment.",
   },
   {
+    key: "bristol-bath",
+    when: "Spring 2027",
+    title: "Expanding into Bristol and Bath",
+    body: "We are looking to spread beyond Dorset, with plans to bring our Oysters to Bristol and Bath through new locations, events and experiences.",
+    points: [
+      "Potential Oyster tasting events and pop-ups.",
+      "Potential collaborations with local hospitality and drinks businesses.",
+      "Future click-and-collect locations.",
+    ],
+  },
+  {
     key: "experiences",
     when: "Summer 2027",
     title: "Tours and Oyster experiences",
@@ -128,17 +139,6 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
         alt: "A round platter of Oysters with a bowl of mignonette at its centre",
         points: ["Weddings, parties and private gatherings.", "A taste of the coast, brought to the event."],
       },
-    ],
-  },
-  {
-    key: "bristol-bath",
-    when: "Spring 2027",
-    title: "Expanding into Bristol and Bath",
-    body: "We are looking to spread beyond Dorset, with plans to bring our Oysters to Bristol and Bath through new locations, events and experiences.",
-    points: [
-      "Potential Oyster tasting events and pop-ups.",
-      "Potential collaborations with local hospitality and drinks businesses.",
-      "Future click-and-collect locations.",
     ],
   },
 ];

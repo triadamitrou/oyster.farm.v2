@@ -374,3 +374,28 @@ a:hover > [data-reveal="tile"].is-in img {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+
+/* ---------------------------------------------------------- timeline */
+
+/* Coming soon: a blue dot for each date. The one whose entry is in the
+   middle of the screen grows and gains a soft halo, then settles back. */
+.tl-dot {
+  background: var(--color-slate);
+  box-shadow: 0 0 0 4px var(--color-ivory);
+  transition:
+    transform 500ms var(--ease-out-expo),
+    background 500ms var(--ease-out-expo),
+    box-shadow 500ms var(--ease-out-expo);
+}
+li[data-on="true"] > .tl-dot {
+  transform: scale(1.9);
+  background: var(--color-navy);
+  box-shadow:
+    0 0 0 2px var(--color-ivory),
+    0 0 0 5px color-mix(in srgb, var(--color-navy) 25%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-dot {
+    transition: none;
+  }
+}
