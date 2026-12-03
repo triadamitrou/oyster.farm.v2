@@ -53,7 +53,7 @@ export default function Home() {
           </Reveal>
           <Words
             as="p"
-            text="Oysters and mussels, grown side by side in one sheltered harbour, with nothing added but the tide."
+            text="Oysters, grown in one sheltered harbour, with nothing added but the tide."
             className="u-serif mt-8 max-w-[22ch] text-[clamp(2rem,4.6vw,4.2rem)] leading-[1.12]"
             stagger={30}
           />
@@ -104,32 +104,21 @@ export default function Home() {
       {/* 5. Values, in a rail that scrolls sideways. */}
       <ValuesRail />
 
-      {/* 6. Sustainability. */}
+      {/* 6. Sustainability: words only, the heading on one side and the explanation on the other. */}
       <section className="bg-night py-14 text-ivory sm:py-36">
-        <div className="u-wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-12">
+        <div className="u-wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
           <div>
             <p className="u-cap text-sand">Sustainability</p>
             <h2 className="u-serif mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">
               A natural <span className="italic">recycling system</span>
             </h2>
-            <p className="mt-6 max-w-[38ch] text-ivory/75">{house.imta}</p>
-            <p className="mt-4 max-w-[38ch] text-ivory/75">No feed, no chemicals, no fertiliser, no fresh water. Only the tide.</p>
+          </div>
+          <div className="lg:pt-12">
+            <p className="max-w-[46ch] text-[1.08rem] text-ivory/75">{house.imta}</p>
+            <p className="mt-4 max-w-[46ch] text-[1.08rem] text-ivory/75">No feed, no chemicals, no fertiliser, no fresh water. Only the tide.</p>
             <Link href="/about/" className="u-btn u-btn--light mt-9">
               How the farm works
             </Link>
-          </div>
-          <div className="grid grid-cols-3 gap-3 sm:gap-4">
-            {[
-              { src: "/img/oysters-crate.jpg", alt: "Oysters in a crate at the farm, being sorted by hand" },
-              { src: "/img/oyster-bags.jpg", alt: "Oyster bags at the farm in Portland Harbour" },
-              { src: "/img/oysters-pile.jpg", alt: "A pile of Pacific Oysters from the farm" },
-            ].map((f, n) => (
-              <Reveal key={f.src} mode="rise" delay={n * 140}>
-                <div className="relative aspect-[3/4] overflow-hidden border border-ivory/10">
-                  <Image src={f.src} alt={f.alt} fill sizes="(min-width:1024px) 20vw, 30vw" className="object-cover" />
-                </div>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
