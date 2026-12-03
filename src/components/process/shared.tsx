@@ -29,6 +29,8 @@ export function useProgress<T extends HTMLElement>(count: number, pinQuery?: str
       const p = Math.min(1, Math.max(0, raw));
       el.style.setProperty("--p", p.toFixed(4));
       const a = Math.min(count - 1, Math.floor(p * count * 0.999));
+      // --q: how far through the current step, 0 to 1.
+      el.style.setProperty("--q", Math.min(1, Math.max(0, p * count - a)).toFixed(4));
       if (a !== last) {
         last = a;
         setActive(a);

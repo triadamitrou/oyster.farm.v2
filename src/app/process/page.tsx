@@ -4,14 +4,14 @@ import { processOptions } from "@/lib/processOptions";
 
 export const metadata: Metadata = { title: "Process animation options" };
 
-/** A plain list of the four trial versions of the Oyster farming section. */
+/** A plain list of the trial versions of the Oyster farming section. */
 export default function Page() {
   return (
     <section className="bg-ivory pb-20 pt-36 sm:pb-32 sm:pt-44">
       <div className="u-wrap">
         <p className="u-cap text-bronze">For review</p>
         <h1 className="u-serif mt-5 max-w-[18ch] text-[clamp(2.6rem,6vw,5rem)]">
-          Four ways to show <em className="italic text-bronze">the process</em>
+          Five ways to show <em className="italic text-bronze">the process</em>
         </h1>
         <p className="mt-6 max-w-[56ch] text-[1.08rem] text-ink/75">
           The same five steps of Oyster farming, each shown with a different animation. Open each one and scroll through it.

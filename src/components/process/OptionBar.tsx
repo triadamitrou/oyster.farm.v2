@@ -21,7 +21,7 @@ export default function OptionBar({ index, foot = false }: { index: number; foot
             &larr; {prev.name}
           </Link>
           <Link href="/process/" className="u-btn u-btn--light">
-            All four
+            All options
           </Link>
           <Link href={`/process/${next.slug}/`} className="u-btn u-btn--light">
             {next.name} &rarr;

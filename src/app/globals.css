@@ -399,3 +399,120 @@ li[data-on="true"] > .tl-dot {
     transition: none;
   }
 }
+
+/* ------------------------------------------------------- field guide */
+
+/* The process as a field guide plate. Each stage is a group of fine navy
+   lines that draws itself when its step is current and fades when it is
+   not. Lines carry pathLength="1", so one dash is the whole line. */
+.fg-stage {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 500ms ease,
+    visibility 0s linear 500ms;
+}
+.fg-stage[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 600ms ease,
+    visibility 0s;
+}
+.fg-plate {
+  stroke: var(--color-navy);
+  fill: none;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fg-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.4, 0, 0.2, 1) var(--dl, 0ms);
+}
+.fg-stage[data-on="true"] .fg-draw {
+  stroke-dashoffset: 0;
+}
+/* Notes, leader lines and anything else that simply arrives. */
+.fg-in {
+  opacity: 0;
+  transition: opacity 700ms ease var(--dl, 0ms);
+}
+.fg-stage[data-on="true"] .fg-in {
+  opacity: 1;
+}
+.fg-label {
+  fill: var(--color-navy);
+  stroke: none;
+  font-size: 10.5px;
+  font-weight: 450;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.fg-fig {
+  fill: var(--color-navy);
+  stroke: none;
+  font-size: 30px;
+  font-style: italic;
+}
+.fg-dash {
+  stroke-dasharray: 3 5;
+}
+/* Water moving past: the dashes travel along the line. */
+.fg-flow {
+  stroke-dasharray: 16 12;
+  animation: fg-flow 3.2s linear infinite;
+  opacity: 0.55;
+}
+@keyframes fg-flow {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+/* The magnifying glass hovers a little, as if held. */
+.fg-lens {
+  animation: fg-hover 5s ease-in-out infinite;
+}
+@keyframes fg-hover {
+  50% {
+    transform: translate(5px, -6px);
+  }
+}
+/* Oysters sliding apart into their two sizes. */
+.fg-slide {
+  transition: transform 1200ms cubic-bezier(0.2, 0.8, 0.2, 1) 500ms;
+}
+.fg-stage[data-on="true"] .fg-slide {
+  transform: translateX(var(--tx, 0px));
+}
+/* The upper shell lifting from the hinge. */
+.fg-lid {
+  transform-box: view-box;
+  transition:
+    transform 1300ms cubic-bezier(0.2, 0.8, 0.2, 1) 500ms,
+    opacity 1300ms ease 500ms;
+}
+.fg-stage[data-on="true"] .fg-lid {
+  transform: rotate(-30deg);
+  opacity: 0.6;
+}
+/* On a phone the plate is small, so the notes and leader lines are left out. */
+@media (max-width: 639px) {
+  .fg-ann {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-stage,
+  .fg-draw,
+  .fg-in,
+  .fg-slide,
+  .fg-lid {
+    transition: none !important;
+  }
+  .fg-flow,
+  .fg-lens {
+    animation: none;
+  }
+}

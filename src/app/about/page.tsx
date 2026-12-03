@@ -10,26 +10,46 @@ export const metadata: Metadata = { title: "About us", description: house.lede }
 export default function Page() {
   return (
     <>
-      {/* The opening: the two founders side by side, each with room for an introduction. */}
+      {/* The opening: the two of them together on the boat, with a few words beside. */}
       <section className="bg-ivory pb-14 pt-28 sm:pb-20 sm:pt-32">
         <div className="u-wrap">
-          <Reveal mode="fade" className="flex items-baseline justify-between border-b border-ink/15 pb-4">
-            <p className="u-cap text-bronze">About us, since {site.since}</p>
-            <p className="u-serif text-[1.1rem] italic text-mute">
-              N<sup>o</sup> 07
-            </p>
-          </Reveal>
-          <div className="mt-6 grid items-end gap-6 sm:mt-8 md:grid-cols-2">
-            <h1 className="u-serif text-[clamp(2.6rem,6vw,5rem)] leading-[0.95] tracking-[-0.02em]">
-              Lydia <em className="italic text-bronze">and Andy</em>
-            </h1>
-            <p className="max-w-[42ch] text-[1.08rem] text-ink/75 md:justify-self-end">{house.lede}</p>
+          <div className="mx-auto grid max-w-[70rem] items-center gap-8 bg-shell p-4 sm:p-6 md:grid-cols-2 md:gap-12">
+            <Photo
+              src="/img/founders-boat.jpg"
+              alt="Lydia and Andy heading out across the harbour on the farm boat"
+              ratio="aspect-square md:aspect-[4/5]"
+              sizes="(min-width:768px) 34rem, 100vw"
+              priority
+            />
+            <div className="px-2 pb-6 md:px-0 md:pb-0 md:pr-8">
+              <Reveal mode="fade">
+                <p className="u-cap text-bronze">The people behind the farm</p>
+              </Reveal>
+              <h1 className="u-serif mt-4 text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98] tracking-[-0.02em]">
+                A labour of <em className="italic text-bronze">love.</em>
+              </h1>
+              <p className="mt-6 max-w-[40ch] text-[1.08rem] text-ink/75">
+                Behind every Oyster are the people who brave the tides, work with the seasons and care for the waters
+                they farm.
+              </p>
+              <a href="#founders" className="u-link mt-7 inline-block">
+                Meet Lydia and Andy ↓
+              </a>
+            </div>
           </div>
+        </div>
+      </section>
 
+      {/* The two founders, one photograph each, with room for an introduction. */}
+      <section id="founders" className="scroll-mt-24 bg-ivory pb-14 sm:pb-24">
+        <div className="u-wrap">
+          <Reveal mode="fade" className="flex items-baseline justify-between border-b border-ink/15 pb-4">
+            <p className="u-cap text-bronze">Lydia and Andy, since {site.since}</p>
+          </Reveal>
           <ul className="mx-auto mt-8 grid max-w-[58rem] grid-cols-2 gap-4 sm:mt-10 sm:gap-8">
-            {founders.map((f, i) => (
+            {founders.map((f) => (
               <li key={f.image}>
-                <Photo src={f.image} alt={f.alt} ratio="aspect-[4/5] sm:aspect-square" sizes="(min-width:1024px) 28rem, 48vw" priority={i === 0} />
+                <Photo src={f.image} alt={f.alt} ratio="aspect-[4/5] sm:aspect-square" sizes="(min-width:1024px) 28rem, 48vw" />
                 <h2 className="u-serif mt-5 text-[clamp(1.6rem,3vw,2.6rem)]">{f.name}</h2>
                 <p className="mt-2 max-w-[46ch] text-ink/70">{f.intro}</p>
               </li>
@@ -52,13 +72,6 @@ export default function Page() {
             <Reveal mode="rise" className="mx-auto mt-8 max-w-[50ch] text-[1.08rem] text-ink/75">
               {house.turn}
             </Reveal>
-            <Photo
-              src="/img/founders-boat.jpg"
-              alt="Lydia and Andy heading out across the harbour on the farm boat"
-              ratio="aspect-square"
-              sizes="(min-width:768px) 28rem, 100vw"
-              className="mx-auto mt-12 max-w-[28rem]"
-            />
           </div>
         </div>
       </section>

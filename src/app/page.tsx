@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Photo, Title } from "@/components/Bits";
 import { Reveal, Words } from "@/components/Reveal";
 import ValuesRail from "@/components/ValuesRail";
-import { house, lines, serving } from "@/lib/site";
+import { comingSoon, house, lines, serving } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -147,6 +147,47 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* 7. What is coming: three pictures and a way through to the Coming soon page. Kept short on purpose. */}
+      <section aria-labelledby="next-title" className="bg-shell py-14 sm:py-32">
+        <div className="u-wrap">
+          <p className="u-cap text-bronze">The next chapter</p>
+          <h2 id="next-title" className="u-serif mt-4 text-[clamp(2.6rem,5vw,4.4rem)]">
+            Beyond the <em className="italic text-bronze">horizon.</em>
+          </h2>
+        </div>
+        <ul className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[var(--gutter)] px-[var(--gutter)] pb-2 [scrollbar-width:none] sm:mt-14 sm:gap-5 md:mx-auto md:grid md:max-w-[90rem] md:grid-cols-3 md:overflow-visible [&::-webkit-scrollbar]:hidden">
+          {comingSoon.map((c, i) => (
+            <Reveal as="li" key={c.key} mode="rise" delay={i * 140} className="w-[72vw] shrink-0 snap-start md:w-auto">
+              <Link href="/coming-soon/" className="group block">
+                <div className="relative aspect-[3/4] overflow-hidden">
+                  <Image
+                    src={next[c.key].image}
+                    alt={next[c.key].alt}
+                    fill
+                    sizes="(min-width:768px) 30vw, 72vw"
+                    className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <p className="u-cap mt-4 text-[0.68rem] text-bronze">{c.when}</p>
+                <p className="u-serif mt-1 text-[1.7rem] leading-tight">{next[c.key].title}</p>
+              </Link>
+            </Reveal>
+          ))}
+        </ul>
+        <div className="u-wrap mt-10 text-center sm:mt-14">
+          <Link href="/coming-soon/" className="u-link u-cap text-[0.76rem] text-ink">
+            Discover what is next &rarr;
+          </Link>
+        </div>
+      </section>
     </>
   );
 }
+
+/** The picture and short name for each Coming soon entry on the home page. The mussels and Bristol and Bath pictures are stock. */
+const next: Record<string, { title: string; image: string; alt: string }> = {
+  mussels: { title: "Mussels", image: "/img/stock-mussels.jpg", alt: "A wide pan of steamed mussels" },
+  "bristol-bath": { title: "Bristol and Bath", image: "/img/stock-mignonette.jpg", alt: "A round platter of Oysters with a bowl of mignonette at its centre" },
+  experiences: { title: "Tours and experiences", image: "/img/founders-boat.jpg", alt: "Lydia and Andy heading out across the harbour on the farm boat" },
+};
