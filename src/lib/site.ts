@@ -114,7 +114,7 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
       {
         n: "I",
         label: "Farm tours",
-        title: "On the water.",
+        title: "Behind the scenes.",
         image: "/img/founders-boat.jpg",
         alt: "Lydia and Andy heading out across the harbour on the farm boat",
         points: [

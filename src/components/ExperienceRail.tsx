@@ -37,7 +37,7 @@ export default function ExperienceRail({ items, label }: { items: Experience[]; 
       >
         {items.map((e) => (
           <li key={e.label} className="group w-[72vw] shrink-0 snap-start sm:w-[42vw] lg:w-auto lg:flex-1">
-            <div className="relative aspect-[4/5] overflow-hidden">
+            <div className="relative aspect-[3/4] overflow-hidden">
               <Image
                 src={e.image}
                 alt={e.alt}
@@ -49,7 +49,7 @@ export default function ExperienceRail({ items, label }: { items: Experience[]; 
             <p className="u-cap mt-4 text-[0.68rem] text-bronze">
               {e.n} &nbsp; {e.label}
             </p>
-            <p className="u-serif mt-2 text-[1.6rem] leading-tight">{e.title}</p>
+            <p className="u-serif mt-2 text-[clamp(1.9rem,3vw,2.5rem)] leading-[1.08]">{e.title}</p>
             <ul className="mt-3 max-w-[38ch] space-y-2 text-[0.95rem] leading-relaxed text-ink/70">
               {e.points.map((pt) => (
                 <li key={pt} className="flex gap-3">
