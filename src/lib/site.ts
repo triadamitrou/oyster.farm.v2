@@ -136,7 +136,7 @@ export type Line = {
   /** The species in brief, with spaces the farm will fill in its own words. */
   species?: { title: string; body: string; special: string; sizes: { name: string; body: string; use: string }[] };
   /** How the farm grows them: a space waiting on the farm's own account. */
-  grown?: { title: string; body: string; layers: { depth: string; title: string; body: string }[] };
+  grown?: { title: string; body?: string; layers: { depth: string; title: string; body: string }[] };
   /** Nutrition, placed near the foot of the page. */
   nutrition?: { title: string; lede: string; items: { name: string; body: string }[]; close: string };
   /** A full-screen opening in place of the usual one: a line, its last words in italic. */
@@ -175,8 +175,9 @@ export const lines: Line[] = [
       ],
     },
     grown: {
-      title: "Grown the farm's own way",
-      body: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx",
+      // This section is about why Oyster farming is good for the sea. How
+      // the Oysters are produced belongs to the process rail above it.
+      title: "Giving back to the ocean.",
       // The water column, top to bottom, in the farm's own sentences from
       // jurassicseafarms.co.uk, each placed at the depth it describes.
       layers: [
@@ -235,7 +236,7 @@ export const lines: Line[] = [
       {
         n: "II",
         title: "Grow",
-        body: "The bags float in long lines, turned by the tide. Each Oyster filters its food from the water, clearing it as it goes.",
+        body: "The bags float in long lines, turned by the tide.",
       },
       {
         n: "III",

@@ -14,7 +14,7 @@ type Layer = { depth: string; title: string; body: string };
  * Progress is written to a CSS variable from one rAF loop that only runs
  * while the section is on screen; nothing here re-renders.
  */
-export default function Descent({ title, body, layers }: { title: string; body: string; layers: Layer[] }) {
+export default function Descent({ title, body, layers }: { title: string; body?: string; layers: Layer[] }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -69,11 +69,11 @@ export default function Descent({ title, body, layers }: { title: string; body: 
 
         <div className="u-wrap relative grid w-full gap-8 pt-16 lg:grid-cols-[minmax(0,5fr)_auto_minmax(0,6fr)] lg:gap-16 lg:pt-0">
           <div>
-            <p className="u-cap text-sand">How they are grown</p>
+            <p className="u-cap text-sand">Our environmental impact</p>
             <h2 id="descent-title" className="u-serif mt-4 text-[clamp(2.2rem,4.6vw,4rem)]">
               {title}
             </h2>
-            <p className="mt-5 max-w-[42ch] text-ivory/65 max-sm:line-clamp-3">{body}</p>
+            {body ? <p className="mt-5 max-w-[42ch] text-ivory/65 max-sm:line-clamp-3">{body}</p> : null}
           </div>
 
           {/* The gauge: a line from surface to depth, with a marker sinking down it. */}

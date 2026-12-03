@@ -47,7 +47,7 @@ export default function LinePage({ l }: { l: Line }) {
       ) : null}
 
       {/* The process: a rail of small photographs with captions. */}
-      <ProcessRail title={`${{ oysters: "Oyster", mussels: "Mussel", kelp: "Kelp" }[l.slug]} farming`} steps={l.steps} />
+      <ProcessRail title="From seed to sea to table." steps={l.steps} />
 
       {/* The descent: the water deepens as the page scrolls and each layer of the farm surfaces in turn. */}
       {l.grown ? <Descent {...l.grown} /> : null}
