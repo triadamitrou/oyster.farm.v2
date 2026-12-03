@@ -3,7 +3,7 @@ import { Arc } from "@/components/Bits";
 import { Reveal } from "@/components/Reveal";
 import { comingSoon, mailto, site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Coming soon", description: "Mussels from March 2027, and drop boxes in Bath and Bristol from spring 2027." };
+export const metadata: Metadata = { title: "Coming soon", description: "Mussels from March 2027, drop boxes in Bath and Bristol from spring 2027, and Oyster tastings and farm tours to follow." };
 
 /**
  * One short page, no opening photograph: what is on its way and when.

@@ -291,6 +291,38 @@ a:hover > [data-reveal="tile"].is-in img {
 .site-header[data-solid="false"] {
   color: var(--color-ivory);
 }
+/* The home page logo: large at the top of the page, back to bar size
+   once the page moves. It grows from its top left corner, so it hangs
+   below the bar rather than pushing anything along. */
+.site-logo {
+  transform-origin: left top;
+  transition: transform 900ms var(--ease-out-expo);
+}
+.site-header[data-big="true"] .site-logo {
+  transform: translateY(0.25rem) scale(1.7);
+}
+@media (min-width: 640px) {
+  .site-header[data-big="true"] .site-logo {
+    transform: translateY(0.5rem) scale(2.3);
+  }
+}
+/* Where the page links sit in the bar, the logo grows less so it stays clear of them. */
+@media (min-width: 1280px) {
+  .site-header[data-big="true"] .site-logo {
+    transform: translateY(0.4rem) scale(1.55);
+  }
+}
+@media (min-width: 1536px) {
+  .site-header[data-big="true"] .site-logo {
+    transform: translateY(0.5rem) scale(2.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-logo {
+    transition: none;
+  }
+}
+
 /* Over a photograph the current page is marked in sand: bronze is too
    dark to read there. */
 .site-header[data-solid="false"] [aria-current="page"] {

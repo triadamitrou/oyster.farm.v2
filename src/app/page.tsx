@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Photo, Title } from "@/components/Bits";
 import { Reveal, Words } from "@/components/Reveal";
 import ValuesRail from "@/components/ValuesRail";
-import { events, house, lines, serving, site } from "@/lib/site";
+import { house, lines, serving } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -52,7 +52,7 @@ export default function Home() {
           </Reveal>
           <Words
             as="p"
-            text="Oysters, mussels and Sugar Kelp, grown side by side in one sheltered harbour, with nothing added but the tide."
+            text="Oysters and mussels, grown side by side in one sheltered harbour, with nothing added but the tide."
             className="u-serif mt-8 max-w-[22ch] text-[clamp(2rem,4.6vw,4.2rem)] leading-[1.12]"
             stagger={30}
           />
@@ -63,7 +63,7 @@ export default function Home() {
       <section aria-label="What the farm grows" className="bg-ivory pb-14 sm:pb-40">
         <div className="u-wrap">
           <div className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:gap-36 md:overflow-visible md:px-0">
-          {lines.map((l, i) => (
+          {lines.filter((l) => l.slug !== "kelp").map((l, i) => (
             <article key={l.slug} className="grid w-[80vw] shrink-0 snap-start content-start items-center gap-6 md:w-auto md:grid-cols-12 md:gap-14">
               <Photo
                 src={l.image}
@@ -118,26 +118,25 @@ export default function Home() {
       {/* 5. Values, in a rail that scrolls sideways. */}
       <ValuesRail />
 
-      {/* 6. Meet the founders. */}
+      {/* 6. Sustainability. */}
       <section className="bg-night py-14 text-ivory sm:py-36">
         <div className="u-wrap grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-12">
           <div>
-            <p className="u-cap text-sand">Since {site.since}</p>
+            <p className="u-cap text-sand">Sustainability</p>
             <h2 className="u-serif mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">
-              Meet the <span className="italic">founders</span>
+              A natural <span className="italic">recycling system</span>
             </h2>
-            <p className="mt-6 max-w-[38ch] text-ivory/75">
-              {house.title}. {house.turn}
-            </p>
+            <p className="mt-6 max-w-[38ch] text-ivory/75">{house.imta}</p>
+            <p className="mt-4 max-w-[38ch] text-ivory/75">No feed, no chemicals, no fertiliser, no fresh water. Only the tide.</p>
             <Link href="/about/" className="u-btn u-btn--light mt-9">
-              About us
+              How the farm works
             </Link>
           </div>
           <div className="grid grid-cols-3 gap-3 sm:gap-4">
             {[
-              { src: "/img/founders-boat.jpg", alt: "Lydia and Andy on the farm boat in Portland Harbour" },
-              { src: "/img/founder-beach.jpg", alt: "One of the founders on the beach" },
-              { src: "/img/founder-boat.jpg", alt: "One of the founders at the farm, in oilskins" },
+              { src: "/img/oysters-crate.jpg", alt: "Oysters in a crate at the farm, being sorted by hand" },
+              { src: "/img/oyster-bags.jpg", alt: "Oyster bags at the farm in Portland Harbour" },
+              { src: "/img/oysters-pile.jpg", alt: "A pile of Pacific Oysters from the farm" },
             ].map((f, n) => (
               <Reveal key={f.src} mode="rise" delay={n * 140}>
                 <div className="relative aspect-[3/4] overflow-hidden border border-ivory/10">
@@ -146,31 +145,6 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 7. On the water. */}
-      <section className="bg-ivory py-14 sm:py-36">
-        <div className="u-wrap">
-          <Title cap="Events" title="Come out on the water" />
-          <ul className="mt-14 border-t border-ink/15">
-            {events.map((e) => (
-              <li key={e.key} className="border-b border-ink/15">
-                <Link href={`/events/#${e.key}`} className="group grid items-baseline gap-3 py-8 md:grid-cols-[1fr_2fr_auto] md:gap-10">
-                  <span className="u-cap text-bronze">{e.kicker}</span>
-                  <span>
-                    <span className="u-serif block text-[clamp(1.9rem,3.4vw,2.8rem)] transition-transform duration-700 group-hover:translate-x-3">
-                      {e.title}
-                    </span>
-                    <span className="mt-2 block max-w-[56ch] text-ink/65">{e.body}</span>
-                  </span>
-                  <span aria-hidden="true" className="u-serif text-3xl text-bronze">
-                    &rarr;
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
     </>

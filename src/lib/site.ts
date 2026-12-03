@@ -39,6 +39,9 @@ export const site = {
   name: "Jurassic Seafarms",
   tagline: "Finest quality Oysters, Jurassic Coast, Dorset",
   farm: "Portland Harbour, Dorset",
+  // What the Contact page map searches for. The farm's exact address and
+  // collection point are not yet known: replace with the address or a pin.
+  mapQuery: "Portland Harbour, Dorset",
   email: "hello@jurassicseafarms.co.uk",
   // Company details as shown on the Companies House register, read
   // 2 December 2026. UK company websites must show the registered name,
@@ -48,7 +51,21 @@ export const site = {
   company: { name: "Jurassic Sea Farms Ltd", number: "11433409", registeredIn: "England and Wales" },
   registered: ["Unit 10-11 Innovation Place", "Douglas Drive", "Godalming", "GU7 1JX"],
   since: 2022,
+  // The farm's own accounts. Neither is linked from jurassicseafarms.co.uk
+  // and neither could be confirmed, so the addresses are left empty: paste
+  // the full address into href and the tile becomes a link.
+  social: [
+    { name: "Instagram", href: "", handle: "" },
+    { name: "Facebook", href: "", handle: "" },
+  ],
 };
+
+/** The reasons people write, each opening an email with its subject filled in. */
+export const enquiries = [
+  { title: "Orders and collection", body: "Questions about an order or a collection time.", subject: "Order enquiry" },
+  { title: "Trade and wholesale", body: "Regular supply for restaurants, fishmongers and shops.", subject: "Wholesale enquiry" },
+  { title: "Volunteering", body: "Lend a hand on the farm.", subject: "Volunteering" },
+];
 
 export function mailto(subject?: string) {
   return `mailto:${site.email}${subject ? `?subject=${encodeURIComponent(subject)}` : ""}`;
@@ -56,10 +73,10 @@ export function mailto(subject?: string) {
 
 export const nav = [
   { label: "Oysters", href: "/oysters/" },
-  { label: "Events", href: "/events/" },
   { label: "About us", href: "/about/" },
   { label: "Work with us", href: "/work-with-us/" },
   { label: "Coming soon", href: "/coming-soon/" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 /* --------------------------------------------------------- coming soon */
@@ -77,6 +94,18 @@ export const comingSoon = [
     when: "Spring 2027",
     title: "Drop boxes in Bath and Bristol",
     body: "The farm is spreading out. New drop boxes are being set up in Bath and Bristol, bringing the harvest to two new cities.",
+  },
+  {
+    key: "tasting",
+    when: "xxxxx",
+    title: "Oyster tasting",
+    body: "The farm's Oysters opened to order and served on ice, for weddings, parties and private events.",
+  },
+  {
+    key: "tours",
+    when: "xxxxx",
+    title: "Farm tours",
+    body: "Out across Portland Harbour to the lines themselves: see the Oysters lifted, the kelp on its ropes, and taste them where they grow.",
   },
 ];
 
@@ -154,11 +183,6 @@ export const lines: Line[] = [
           depth: "The Oyster bags",
           title: "Filtering",
           body: "Oysters filter their food from the water, removing excess algae and other particles, improving water quality.",
-        },
-        {
-          depth: "The ropes beneath",
-          title: "Growing",
-          body: "Sugar Kelp benefits from the nutrients dropped by our shellfish. Seaweed sequesters carbon whilst providing a habitat for other species.",
         },
         {
           depth: "All around it",
@@ -320,11 +344,10 @@ export const shop: { consumer: ShopItem[]; note: string } = {
 
 export const wholesale = {
   title: "For restaurants, fishmongers and shops",
-  body: "Regular supply of Oysters, mussels and kelp from Portland Harbour, by arrangement with the farm.",
+  body: "Regular supply of Oysters from Portland Harbour, by arrangement with the farm.",
   points: [
     { title: "Standing orders", body: "Weekly or seasonal supply, agreed directly." },
     { title: "Grades to suit", body: "Sorted to the size the kitchen needs." },
-    { title: "Kelp in volume", body: "For food, agriculture and industry." },
   ],
 };
 
@@ -437,7 +460,7 @@ export const inAction = {
 /* --------------------------------------------------------------- values */
 
 export const values = [
-  { title: "Regeneration", body: "Oysters filter the water. Kelp captures carbon. The farm leaves the harbour cleaner than it found it.", image: "/img/oyster-bags.jpg" },
+  { title: "Regeneration", body: "Oysters filter the water. The farm leaves the harbour cleaner than it found it.", image: "/img/oyster-bags.jpg" },
   { title: "Nothing added", body: "No feed, no chemicals, no fertiliser, no fresh water. Only the tide.", image: "/img/kelp-underwater.jpg" },
   { title: "By hand", body: "Lifted, sorted and graded by hand, so only the best leaves the farm.", image: "/img/oysters-crate.jpg" },
   { title: "One place", body: "Everything grown in one sheltered harbour on the Jurassic Coast.", image: "/img/kelp-pontoon.jpg" },
@@ -478,5 +501,4 @@ export const work = [
   { title: "Fishmongers and shops", body: "Regular supply of Oysters, mussels and kelp.", subject: "Retail" },
   { title: "Ambassadors", body: "Chefs and makers who share the farm's way of doing things.", subject: "Ambassadors" },
   { title: "Kelp partners", body: "Food, agriculture, cosmetics and biomaterials.", subject: "Kelp" },
-  { title: "Events", body: "Oyster tastings and farm tours.", subject: "Events" },
 ];

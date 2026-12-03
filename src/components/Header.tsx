@@ -43,9 +43,11 @@ export default function Header() {
   const path = (pathname ?? "/").replace(/\/$/, "") || "/";
   const overPhoto = ["/", "/oysters"].includes(path);
   const dark = (solid || !overPhoto) && !open;
+  // On the home page the logo opens large and settles to its bar size on the first scroll.
+  const big = path === "/" && !solid && !open;
 
   return (
-    <header ref={ref} data-solid={dark} data-top={!solid} className="site-header fixed inset-x-0 top-0 z-50">
+    <header ref={ref} data-solid={dark} data-top={!solid} data-big={big} className="site-header fixed inset-x-0 top-0 z-50">
       <div className="u-wrap flex h-20 items-center justify-between gap-8">
         <Link href="/" aria-label="Jurassic Seafarms, home" onClick={() => setOpen(false)} className="relative z-10 shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -54,7 +56,7 @@ export default function Header() {
             alt="Jurassic Seafarms"
             width={946}
             height={240}
-            className="h-9 w-auto sm:h-10"
+            className="site-logo h-9 w-auto sm:h-10"
           />
         </Link>
 

@@ -42,13 +42,14 @@ export default function ValuesRail() {
         aria-label="Our values, scroll sideways"
         className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[var(--gutter)] pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {values.map((v) => (
+        {values.map((v, i) => (
           <article key={v.title} className="relative h-[52vh] min-h-[20rem] w-[72vw] sm:h-[70vh] sm:min-h-[26rem] shrink-0 snap-start overflow-hidden sm:w-[42vw] lg:w-[27vw]">
             <Image src={v.image} alt="" fill sizes="(min-width:1024px) 27vw, 78vw" className="object-cover opacity-70" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-transparent to-transparent" />
-            <div className="absolute inset-x-5 bottom-5 bg-night/85 p-5 backdrop-blur-sm">
+            {/* The caption boxes alternate: a deeper blue, then cream, so each card reads apart from the next. */}
+            <div className={`absolute inset-x-5 bottom-5 p-5 ${i % 2 ? "bg-ivory text-ink" : "bg-[#141c31] text-ivory"}`}>
               <h3 className="u-serif text-[1.7rem] italic">{v.title}</h3>
-              <p className="mt-2 text-[0.92rem] text-ivory/75">{v.body}</p>
+              <p className={`mt-2 text-[0.92rem] ${i % 2 ? "text-ink/75" : "text-ivory/80"}`}>{v.body}</p>
             </div>
           </article>
         ))}

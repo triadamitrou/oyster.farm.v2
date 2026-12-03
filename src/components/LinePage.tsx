@@ -61,9 +61,12 @@ export default function LinePage({ l }: { l: Line }) {
             </div>
             <dl className="mt-12 grid gap-px bg-ink/15 sm:grid-cols-2 lg:grid-cols-3">
               {l.nutrition.items.map((n, i) => (
-                <Reveal key={n.name} mode="rise" delay={(i % 3) * 120} className="bg-ivory p-7 sm:p-9">
-                  <dt className="u-serif text-[1.9rem]">{n.name}</dt>
-                  <dd className="mt-3 text-ink/70">{n.body}</dd>
+                <Reveal key={n.name} mode="rise" delay={(i % 3) * 120} className="bg-ivory">
+                  {/* The highlight sits on an inner box so its colour fade does not fight the reveal. */}
+                  <div className="group h-full p-7 transition-colors duration-300 hover:bg-night sm:p-9">
+                    <dt className="u-serif text-[1.9rem] transition-colors duration-300 group-hover:text-sand">{n.name}</dt>
+                    <dd className="mt-3 text-ink/70 transition-colors duration-300 group-hover:text-ivory/85">{n.body}</dd>
+                  </div>
                 </Reveal>
               ))}
             </dl>
