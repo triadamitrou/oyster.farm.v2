@@ -82,7 +82,7 @@ export const nav = [
 /* --------------------------------------------------------- coming soon */
 
 /** What is on its way, with the season it is due. Dates and points from the farm, December 2026. */
-export const comingSoon: { key: string; when: string; title: string; body: string; points?: string[] }[] = [
+export const comingSoon: { key: string; when: string; title: string; body: string; points?: string[]; cards?: { n: string; label: string; title: string; points: string[]; image: string; alt: string }[] }[] = [
   {
     key: "mussels",
     when: "Spring 2027",
@@ -94,12 +94,40 @@ export const comingSoon: { key: string; when: string; title: string; body: strin
     when: "Summer 2027",
     title: "Tours and Oyster experiences",
     body: "Discover our farm on the waters of Portland Harbour or bring a taste of the coast to your private event with freshly shucked Oysters served on ice.",
-    points: [
-      "Guided farm tours.",
-      "Private Oyster tasting experiences.",
-      "Opportunities to learn about sustainable marine farming.",
-      "Behind-the-scenes insights into Oyster cultivation and harvesting.",
-      "Opportunities to experience Oysters directly from the farm.",
+    // Three things on offer, each a photograph with its points beneath,
+    // in a row that scrolls sideways on smaller screens. The farm tours
+    // points are the farm's; the tastings and events points are drawn
+    // from wording already on the page, for the farm to approve. The
+    // tastings and events photographs are stock, not the farm's own.
+    cards: [
+      {
+        n: "I",
+        label: "Farm tours",
+        title: "On the water.",
+        image: "/img/founders-boat.jpg",
+        alt: "Lydia and Andy heading out across the harbour on the farm boat",
+        points: [
+          "Behind-the-scenes insights into Oyster cultivation and harvesting.",
+          "Opportunities to learn about sustainable marine farming.",
+          "Opportunities to experience Oysters directly from the farm.",
+        ],
+      },
+      {
+        n: "II",
+        label: "Oyster tastings",
+        title: "At the table.",
+        image: "/img/action-3.jpg",
+        alt: "A plate of opened Oysters with lemon, from above",
+        points: ["Private Oyster tasting experiences.", "Freshly shucked Oysters, served on ice."],
+      },
+      {
+        n: "III",
+        label: "Private events",
+        title: "A taste of the coast.",
+        image: "/img/stock-mignonette.jpg",
+        alt: "A round platter of Oysters with a bowl of mignonette at its centre",
+        points: ["Weddings, parties and private gatherings.", "A taste of the coast, brought to the event."],
+      },
     ],
   },
   {

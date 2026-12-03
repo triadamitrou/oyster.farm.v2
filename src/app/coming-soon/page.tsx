@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Arc } from "@/components/Bits";
+import ExperienceRail from "@/components/ExperienceRail";
 import { Reveal } from "@/components/Reveal";
 import Link from "next/link";
 import { comingSoon } from "@/lib/site";
@@ -42,6 +43,12 @@ export default function Page() {
                   </ul>
                 ) : null}
               </div>
+              {/* The photographs break out to the full width of the page, under the date and text. */}
+              {c.cards ? (
+                <div className="-mx-[var(--gutter)] md:col-span-2">
+                  <ExperienceRail items={c.cards} label={c.title} />
+                </div>
+              ) : null}
             </Reveal>
           ))}
         </ul>
