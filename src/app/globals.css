@@ -516,3 +516,54 @@ li[data-on="true"] > .tl-dot {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------- coast map */
+
+/* The map on Coming soon. Routes draw from the harbour to each city while
+   the timeline entry around the map is the current one. */
+.cm-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1600ms var(--ease-out-expo) 200ms;
+}
+.cm-place {
+  opacity: 0.25;
+  transition: opacity 700ms ease;
+}
+li[data-on="true"] .cm-draw {
+  stroke-dashoffset: 0;
+}
+li[data-on="true"] .cm-place {
+  opacity: 1;
+}
+.cm-name {
+  fill: var(--color-navy);
+  font-size: 21px;
+  font-weight: 500;
+}
+.cm-sea {
+  fill: var(--color-slate);
+  font-size: 22px;
+  font-style: italic;
+  opacity: 0.8;
+}
+.cm-county {
+  fill: var(--color-mute);
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+}
+.cm-n {
+  fill: var(--color-navy);
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cm-draw {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .cm-place {
+    opacity: 1;
+    transition: none;
+  }
+}

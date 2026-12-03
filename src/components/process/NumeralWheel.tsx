@@ -27,7 +27,7 @@ export default function NumeralWheel({ steps, intro }: { steps: Step[]; intro?: 
 
           <div>
             <ProcessHead intro={intro} />
-            {/* Five short bars: the one for the current step is filled. */}
+            {/* Short bars: the one for the current step is filled. */}
             <div aria-hidden="true" className="mt-6 flex gap-2">
               {steps.map((s, i) => (
                 <span key={s.n} className={`h-px w-10 transition-colors duration-500 ${i <= active ? "bg-bronze" : "bg-ink/20"}`} />

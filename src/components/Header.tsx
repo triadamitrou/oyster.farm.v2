@@ -38,10 +38,10 @@ export default function Header() {
     };
   }, [open]);
 
-  // Only the home page and the oysters page open on a photograph.
-  // Everywhere else the page starts ivory, so the header is dark from the top.
+  // The home page and the oysters page open on a photograph, and About us
+  // opens on navy. Everywhere else the page starts ivory, so the header is dark from the top.
   const path = (pathname ?? "/").replace(/\/$/, "") || "/";
-  const overPhoto = ["/", "/oysters"].includes(path);
+  const overPhoto = ["/", "/oysters", "/about"].includes(path);
   const dark = (solid || !overPhoto) && !open;
   // On the home page the logo opens large and settles to its bar size on the first scroll.
   const big = path === "/" && !solid && !open;

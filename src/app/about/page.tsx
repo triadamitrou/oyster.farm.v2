@@ -11,9 +11,9 @@ export default function Page() {
   return (
     <>
       {/* The opening: the two of them together on the boat, with a few words beside. */}
-      <section className="bg-ivory pb-14 pt-28 sm:pb-20 sm:pt-32">
+      <section className="bg-night pb-14 pt-28 text-ivory sm:pb-20 sm:pt-32">
         <div className="u-wrap">
-          <div className="mx-auto grid max-w-[70rem] items-center gap-8 bg-shell p-4 sm:p-6 md:grid-cols-2 md:gap-12">
+          <div className="mx-auto grid max-w-[70rem] items-center gap-8 bg-navy p-4 sm:p-6 md:grid-cols-2 md:gap-12">
             <Photo
               src="/img/founders-boat.jpg"
               alt="Lydia and Andy heading out across the harbour on the farm boat"
@@ -23,16 +23,16 @@ export default function Page() {
             />
             <div className="px-2 pb-6 md:px-0 md:pb-0 md:pr-8">
               <Reveal mode="fade">
-                <p className="u-cap text-bronze">The people behind the farm</p>
+                <p className="u-cap text-sand">The people behind the farm</p>
               </Reveal>
               <h1 className="u-serif mt-4 text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.98] tracking-[-0.02em]">
-                A labour of <em className="italic text-bronze">love.</em>
+                A labour of <em className="italic text-sand">love.</em>
               </h1>
-              <p className="mt-6 max-w-[40ch] text-[1.08rem] text-ink/75">
+              <p className="mt-6 max-w-[40ch] text-[1.08rem] text-ivory/75">
                 Behind every Oyster are the people who brave the tides, work with the seasons and care for the waters
                 they farm.
               </p>
-              <a href="#founders" className="u-link mt-7 inline-block">
+              <a href="#founders" className="u-link mt-7 inline-block text-ivory">
                 Meet Lydia and Andy ↓
               </a>
             </div>
@@ -41,7 +41,7 @@ export default function Page() {
       </section>
 
       {/* The two founders, one photograph each, with room for an introduction. */}
-      <section id="founders" className="scroll-mt-24 bg-ivory pb-14 sm:pb-24">
+      <section id="founders" className="scroll-mt-24 bg-ivory pb-14 pt-14 sm:pb-24 sm:pt-20">
         <div className="u-wrap">
           <Reveal mode="fade" className="flex items-baseline justify-between border-b border-ink/15 pb-4">
             <p className="u-cap text-bronze">Lydia and Andy, since {site.since}</p>
@@ -78,7 +78,7 @@ export default function Page() {
 
       <ValuesRail />
 
-      <section className="bg-shell py-14 sm:py-36">
+      <section className="bg-navy py-14 text-ivory sm:py-36">
         <div className="u-wrap">
           <div className="mx-auto max-w-[44rem] text-center">
             <Photo
@@ -88,10 +88,10 @@ export default function Page() {
               sizes="(min-width:768px) 24rem, 100vw"
               className="mx-auto max-w-[24rem]"
             />
-            <Title cap="How the farm works" title="A natural recycling system" className="mt-12" />
-            <p className="mx-auto mt-8 max-w-[50ch] text-[1.08rem] text-ink/75">{house.imta}</p>
+            <Title cap="How the farm works" title="A natural recycling system" className="mt-12 [&_.u-cap]:text-sand" />
+            <p className="mx-auto mt-8 max-w-[50ch] text-[1.08rem] text-ivory/75">{house.imta}</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Link href="/oysters/" className="u-btn">
+              <Link href="/oysters/" className="u-btn u-btn--light">
                 The Oysters
               </Link>
             </div>

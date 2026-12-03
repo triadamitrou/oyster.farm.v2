@@ -297,6 +297,13 @@ export const lines: Line[] = [
         sub: "From our waters to your table.",
         body: "When ready, our Oysters are harvested from Portland Harbour and carefully prepared for their onward journey, bringing a fresh taste of the Dorset coast to your table.",
       },
+      {
+        n: "VI",
+        title: "Depuration",
+        sub: "Purified in clean seawater.",
+        body: "Before they leave the farm, our Oysters rest in clean seawater, where they naturally filter and purify themselves, so that every Oyster arrives fresh and ready to enjoy.",
+        note: "(To confirm with the farm: how depuration is carried out, where and for how long.)",
+      },
     ],
     // The last card of the process rail: the finished Oysters and a way to buy them.
     processEnd: { image: "/img/stock-gathered.jpg", alt: "Rows of opened Oysters on crushed ice", label: "Shop our Oysters", href: "/shop/" },

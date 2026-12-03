@@ -14,7 +14,7 @@ export default function Page() {
           Five ways to show <em className="italic text-bronze">the process</em>
         </h1>
         <p className="mt-6 max-w-[56ch] text-[1.08rem] text-ink/75">
-          The same five steps of Oyster farming, each shown with a different animation. Open each one and scroll through it.
+          The same six steps of Oyster farming, each shown with a different animation. Open each one and scroll through it.
         </p>
         <ol className="mt-12 border-t border-ink/15">
           {processOptions.map((o, i) => (

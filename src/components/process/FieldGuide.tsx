@@ -9,7 +9,7 @@ import { ProcessHead, StepWords, useProgress } from "./shared";
 /**
  * Option 5. The process as a plate from a marine field guide: fine navy
  * linework on the shell-coloured ground, held in place while the page
- * scrolls, and redrawn for each of the five steps.
+ * scrolls, and redrawn for each of the six steps.
  *
  *   I    Seed     a young Oyster under a magnifying glass
  *   II   Grow     the shell gaining rings, with the tide moving past
@@ -214,6 +214,28 @@ export default function FieldGuide({ steps, intro }: { steps: Step[]; intro?: st
                     <Note from={[214, 250]} to={[120, 190]} text="Upper shell" anchor="end" at={1800} />
                     <Note from={[420, 340]} to={[478, 400]} text="Lower shell" at={2000} />
                   </g>
+                </>,
+              )}
+
+              {/* VI. Depuration: the Oysters rest on a tray in a tank while clean seawater moves past them. */}
+              {stage(
+                5,
+                <>
+                  <Fig n="VI" title="Purified in clean seawater" />
+                  <path d="M110 170V430H530V170" pathLength={1} className="fg-draw" style={dl(200)} />
+                  <path d="M110 214q26 -10 52 0t52 0t52 0t52 0t52 0t52 0t52 0t56 0" pathLength={1} strokeOpacity={0.6} className="fg-draw" style={dl(700)} />
+                  <path d="M140 392H500" pathLength={1} className="fg-draw" style={dl(1000)} />
+                  <path d="M160 392V430M480 392V430" pathLength={1} strokeOpacity={0.5} className="fg-draw" style={dl(1200)} />
+                  <Shell x={196} y={390} s={0.42} rings={2} at={1300} />
+                  <Shell x={282} y={390} s={0.42} rings={2} at={1450} />
+                  <Shell x={368} y={390} s={0.42} rings={2} at={1600} />
+                  <Shell x={454} y={390} s={0.42} rings={2} at={1750} />
+                  <g className="fg-in" style={dl(2100)}>
+                    <path d="M130 250H510" className="fg-flow" />
+                    <path d="M130 282H510" className="fg-flow" />
+                  </g>
+                  <Note from={[150, 250]} to={[92, 150]} text="Clean seawater" at={2300} />
+                  <Note from={[150, 392]} to={[92, 452]} text="Time: xxxxx" at={2500} />
                 </>,
               )}
             </svg>

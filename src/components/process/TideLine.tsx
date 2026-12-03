@@ -36,12 +36,12 @@ export default function TideLine({ steps, intro }: { steps: Step[]; intro?: stri
               <span
                 key={s.n}
                 className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rotate-45 transition-colors duration-500 ${i <= active ? "bg-bronze" : "bg-shell ring-1 ring-ink/25"}`}
-                style={{ left: `${10 + i * 20}%` }}
+                style={{ left: `${((i + 0.5) * 100) / steps.length}%` }}
               />
             ))}
           </div>
 
-          <ol className="relative mt-10 grid gap-10 pl-8 lg:mt-8 lg:grid-cols-5 lg:gap-6 lg:pl-0">
+          <ol className="relative mt-10 grid gap-10 pl-8 lg:mt-8 lg:grid-cols-6 lg:gap-6 lg:pl-0">
             {/* Smaller screens: the line runs down the left and fills as the page moves. */}
             <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-0 w-px bg-ink/15 lg:hidden" />
             <span aria-hidden="true" className="absolute bottom-0 left-[5px] top-0 w-px origin-top bg-bronze lg:hidden" style={{ transform: "scaleY(var(--p, 0))" }} />
