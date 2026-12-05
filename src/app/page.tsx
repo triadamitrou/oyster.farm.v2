@@ -6,6 +6,8 @@ import ValuesRail from "@/components/ValuesRail";
 import Serving from "@/components/Serving";
 import { comingSoon, house, lines } from "@/lib/site";
 
+const oysters = lines.find((l) => l.slug === "oysters")!;
+
 export default function Home() {
   return (
     <>
@@ -45,61 +47,29 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 2. The house, in one sentence. */}
-      <section className="bg-ivory py-14 sm:py-40">
-        <div className="u-wrap">
-          <Reveal as="p" mode="fade" className="u-cap text-bronze">
-            The farm
-          </Reveal>
-          <Words
-            as="p"
-            text="Oysters, grown in one sheltered harbour, with nothing added but the tide."
-            className="u-serif mt-8 max-w-[22ch] text-[clamp(2rem,4.6vw,4.2rem)] leading-[1.12]"
-            stagger={30}
-          />
-        </div>
-      </section>
-
-      {/* 3. Three lines: one row each, alternating. */}
-      <section aria-label="What the farm grows" className="bg-ivory pb-14 sm:pb-40">
-        <div className="u-wrap">
-          <div className="-mx-[var(--gutter)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:gap-36 md:overflow-visible md:px-0">
-          {lines.filter((l) => l.slug === "oysters").map((l, i) => (
-            <article key={l.slug} className="grid w-full shrink-0 snap-start content-start items-center gap-6 md:w-auto md:grid-cols-12 md:gap-14">
-              <Photo
-                src={l.image}
-                alt={l.alt}
-                light
-                ratio={i === 0 ? "aspect-[5/4] md:aspect-[4/5]" : "aspect-[5/4]"}
-                sizes="(min-width:768px) 50vw, 100vw"
-                className={`md:col-span-6 ${i % 2 ? "md:order-2 md:col-start-7" : ""}`}
-              />
-              <div className={`md:col-span-5 ${i % 2 ? "md:order-1 md:col-start-1" : "md:col-start-8"}`}>
-                <p className="u-cap text-bronze">
-                  {String(i + 1).padStart(2, "0")} &nbsp; {l.kicker}
-                </p>
-                <h2 className="u-serif mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">{l.name}</h2>
-                <p className="u-serif mt-2 text-[1.3rem] italic text-mute">{l.latin}</p>
-                <p className="mt-6 max-w-[40ch] text-[1.08rem] text-ink/75">{l.line}</p>
-                {/* Only the oysters have a page of their own; mussels are on their way; kelp has no page or shop entry. */}
-                {l.slug === "oysters" ? (
-                  <Link href="/oysters/" className="u-btn mt-9">
-                    The Oysters
-                  </Link>
-                ) : l.slug === "mussels" ? (
-                  <Link href="/coming-soon/" className="u-btn mt-9">
-                    Coming spring 2027
-                  </Link>
-                ) : null}
-              </div>
-            </article>
-          ))}
+      {/* 2. The Oysters: the one thing the farm grows, with a way through to their page. */}
+      <section aria-labelledby="oysters-title" className="bg-ivory py-14 sm:py-36">
+        <div className="u-wrap grid items-center gap-8 md:grid-cols-12 md:gap-14">
+          <Photo src={oysters.image} alt={oysters.alt} light ratio="aspect-[5/4] md:aspect-[4/5]" sizes="(min-width:768px) 50vw, 100vw" className="md:col-span-6" />
+          <div className="md:col-span-5 md:col-start-8">
+            <Reveal as="p" mode="fade" className="u-cap text-bronze">
+              Our Oysters
+            </Reveal>
+            <h2 id="oysters-title" className="u-serif mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">
+              {oysters.name}
+            </h2>
+            <p className="u-serif mt-2 text-[1.3rem] italic text-mute">{oysters.latin}</p>
+            <p className="u-serif mt-6 max-w-[26ch] text-[clamp(1.4rem,2.2vw,1.8rem)] leading-snug">{oysters.line}</p>
+            <p className="mt-5 max-w-[42ch] text-[1.08rem] text-ink/75">{oysters.intro}</p>
+            <Link href="/oysters/" className="u-btn mt-9">
+              The Oysters
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 4. Three ways to enjoy them. Also on the Oysters page; the red note asks whether it stays here. */}
-      <Serving note="(Comment: this section is now also on the Oysters page. Should it stay on the home page as well?)" />
+      <Serving float note="(Comment: this section is now also on the Oysters page. Should it stay on the home page as well?)" />
 
       {/* 5. Values, in a rail that scrolls sideways. */}
       <ValuesRail />
