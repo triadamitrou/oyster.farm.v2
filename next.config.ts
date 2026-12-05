@@ -25,6 +25,10 @@ const nextConfig: NextConfig = {
     ? { output: "export" as const, trailingSlash: true, images: { unoptimized: true } }
     : {
         images: { formats: ["image/avif" as const, "image/webp" as const] },
+        // Work with us is now part of the Contact page.
+        async redirects() {
+          return [{ source: "/work-with-us", destination: "/contact/#work", permanent: false }];
+        },
         async headers() {
           // Mockup: keep it out of search engines so it cannot compete
           // with the live jurassicseafarms.co.uk.

@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Arc } from "@/components/Bits";
 import { Reveal } from "@/components/Reveal";
 import { mailto, site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Contact", description: "Write to Jurassic Seafarms in Portland Harbour, or follow the farm on Instagram and Facebook." };
+export const metadata: Metadata = {
+  title: "Work & Contact Us",
+  description: "Write to Jurassic Seafarms in Portland Harbour, volunteer on the farm, or follow it on Instagram and Facebook.",
+};
 
 /** The two marks, drawn as simple line glyphs so they sit with the rest of the page. */
 function Mark({ name }: { name: string }) {
@@ -21,8 +25,10 @@ function Mark({ name }: { name: string }) {
 }
 
 /**
- * No opening photograph. The email address is the headline, with the two
- * places to follow the farm beside it. Below, a Google map of the farm
+ * Contact and Work with us in one page. No opening photograph. The email
+ * address is the headline, with the two places to follow the farm beside
+ * it. Then working with the farm: volunteers, and a way through to
+ * wholesale. Below, a Google map of the farm
  * and collection point. The map is searched by place name: when the farm
  * gives an exact address or pin, put it in site.mapQuery.
  */
@@ -32,7 +38,7 @@ export default function Page() {
       <section className="bg-ivory pb-16 pt-36 sm:pb-24 sm:pt-44">
         <div className="u-wrap">
           <Arc className="mb-5 w-14 text-bronze" />
-          <p className="u-cap text-bronze">Contact</p>
+          <p className="u-cap text-bronze">Work &amp; Contact Us</p>
           <Reveal as="h1" mode="rise" className="u-serif mt-5 text-[clamp(2.6rem,6vw,5rem)]">
             Get in <em className="italic text-bronze">touch</em>
           </Reveal>
@@ -77,6 +83,35 @@ export default function Page() {
                 })}
               </ul>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Work with us: the farm accepts volunteers; trade buyers are pointed to the shop. */}
+      <section id="work" aria-labelledby="work-title" className="scroll-mt-20 bg-shell py-14 sm:py-28">
+        <div className="u-wrap grid gap-8 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <p className="u-cap text-bronze">Work with us</p>
+            <h2 id="work-title" className="u-serif mt-4 text-[clamp(2.2rem,4.6vw,3.8rem)]">
+              We welcome <em className="italic text-bronze">volunteers</em>
+            </h2>
+          </div>
+          <div className="lg:pt-10">
+            <Reveal mode="rise" delay={120} className="max-w-[46ch] text-[1.12rem] text-ink/75">
+              Jurassic Seafarms accepts volunteers on the farm in {site.farm}. To lend a hand, write to us and say a little
+              about yourself.
+            </Reveal>
+            <Reveal mode="fade" delay={240} className="mt-8">
+              <a href={mailto("Volunteering")} className="u-btn bg-night !text-ivory">
+                Volunteer
+              </a>
+            </Reveal>
+            <p className="mt-10 max-w-[46ch] border-t border-ink/15 pt-6 text-[0.92rem] text-mute">
+              Buying for a restaurant or shop?{" "}
+              <Link href="/shop/#trade" className="u-link text-ink">
+                Wholesale
+              </Link>
+            </p>
           </div>
         </div>
       </section>

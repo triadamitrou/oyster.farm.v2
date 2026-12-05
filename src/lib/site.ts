@@ -74,9 +74,8 @@ export function mailto(subject?: string) {
 export const nav = [
   { label: "Oysters", href: "/oysters/" },
   { label: "About us", href: "/about/" },
-  { label: "Work with us", href: "/work-with-us/" },
   { label: "Coming soon", href: "/coming-soon/" },
-  { label: "Contact", href: "/contact/" },
+  { label: "Work & Contact Us", href: "/contact/" },
 ];
 
 /* --------------------------------------------------------- coming soon */
