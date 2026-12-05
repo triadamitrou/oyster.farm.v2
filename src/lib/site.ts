@@ -409,7 +409,7 @@ export const shop: { consumer: ShopItem[]; note: string } = {
       grades: ["n°2", "n°3", "n°4"],
       gradeNote: "The lower the number, the larger the Oyster. n°3 is the classic size for the table.",
       about: "Premium, high-yield Pacific Oysters, grown larger than usual in Portland Harbour and sorted by hand. Sold live, in the shell.",
-      care: ["Keep cold, cup side down, under a damp cloth.", "Best eaten within a few days of collection.", "Open just before serving."],
+      care: ["Care and keeping instructions will be provided with the purchase confirmation."],
       packs: [
         { label: "Half dozen", detail: "6 Oysters", price: null },
         { label: "One dozen", detail: "12 Oysters", price: null },
