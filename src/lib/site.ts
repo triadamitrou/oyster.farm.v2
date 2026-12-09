@@ -28,6 +28,10 @@
  *                       18716645, 18720411. These are oyster farms at
  *                       Cancale, Brittany, not Portland Harbour.
  *
+ * PASTED PHOTOGRAPHS, supplied in chat with no source recorded; the
+ * rights to each are to be confirmed before launch:
+ *   oysters-stack, oysters-platter-lemon, ref-farm-tour, ref-tasting
+ *
  * DRAFT, for the farm to approve: the process steps for mussels, the
  * tasting notes, pack sizes and the event formats are written for this
  * mock-up from the brief, not published by the farm. No prices, names,
@@ -434,7 +438,7 @@ export const wholesale = {
 export const serving = [
   { title: "Natural", body: "Nothing but the Oyster. Perhaps a drop of lemon.", image: "/img/stock-natural.jpg", alt: "Opened Oysters on a dark stone surface" },
   { title: "Mignonette", body: "Shallot, red wine vinegar, cracked pepper.", image: "/img/stock-mignonette.jpg", alt: "A round platter of Oysters with a bowl of mignonette at its centre" },
-  { title: "Gathered", body: "A platter on ice, and the table becomes an occasion.", image: "/img/stock-gathered.jpg", alt: "Rows of opened Oysters on crushed ice" },
+  { title: "Gathered", body: "A platter on ice, and the table becomes an occasion.", image: "/img/oysters-platter-lemon.jpg", alt: "A round platter of opened Oysters on ice with lemon wedges" },
 ];
 
 /* -------------------------------------------------------------- recipes */

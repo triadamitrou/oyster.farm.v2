@@ -48,10 +48,12 @@ export default function Home() {
       </section>
 
       {/* 2. The Oysters: the one thing the farm grows, with a way through to their page. */}
-      <section aria-labelledby="oysters-title" className="bg-ivory py-14 sm:py-36">
-        <div className="u-wrap grid items-center gap-8 md:grid-cols-12 md:gap-14">
-          <Photo src={oysters.image} alt={oysters.alt} light ratio="aspect-[5/4] md:aspect-[4/5]" sizes="(min-width:768px) 50vw, 100vw" className="md:col-span-6" />
-          <div className="md:col-span-5 md:col-start-8">
+      <section aria-labelledby="oysters-title" className="grid bg-ivory md:grid-cols-2">
+          {/* The photograph fills its half edge to edge, top to bottom. It is shot on white, so the half is white too. */}
+          <div className="relative aspect-square bg-white md:aspect-auto md:min-h-[42rem]">
+            <Image src="/img/oysters-stack.jpg" alt="Three Pacific Oysters stacked one on another" fill sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
+          </div>
+          <div className="self-center px-[var(--gutter)] py-14 md:px-[clamp(2.5rem,6vw,6rem)] md:py-28">
             <Reveal as="p" mode="fade" className="u-cap text-bronze">
               Our Oysters
             </Reveal>
@@ -65,7 +67,6 @@ export default function Home() {
               The Oysters
             </Link>
           </div>
-        </div>
       </section>
 
       {/* 4. Three ways to enjoy them. Also on the Oysters page; the red note asks whether it stays here. */}
