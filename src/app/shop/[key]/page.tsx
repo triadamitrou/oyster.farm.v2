@@ -25,7 +25,7 @@ export default async function Page({ params }: { params: Promise<{ key: string }
     <section className="bg-ivory pb-14 pt-28 sm:pb-28 sm:pt-40">
       <div className="u-wrap">
         <div className="flex items-center justify-between">
-          <Link href="/shop/" className="u-cap text-mute hover:text-ink">
+          <Link href="/shop/#table" className="u-cap text-mute hover:text-ink">
             &larr; Shop
           </Link>
           <BasketLink />

@@ -8,7 +8,7 @@ export default function Page() {
   return (
     <section className="min-h-[80svh] bg-ivory pb-14 pt-28 sm:pb-28 sm:pt-40">
       <div className="u-wrap">
-        <Link href="/shop/" className="u-cap text-mute hover:text-ink">
+        <Link href="/shop/#table" className="u-cap text-mute hover:text-ink">
           &larr; Shop
         </Link>
         <h1 className="u-serif mt-5 text-[clamp(2.6rem,6vw,5rem)]">

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { BasketLink } from "@/components/ShopBits";
+import ShopChooser from "@/components/ShopChooser";
 import { mailto, shop, wholesale } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Shop", description: "Pacific Oysters from Portland Harbour, for the table and for the trade." };
@@ -14,14 +15,14 @@ const steps = [
 ];
 
 /**
- * No opening spread. The page starts straight on click and collect: the
- * product as one wide row, photograph on one side and the way in on the
- * other, with the three steps of an order beneath. Wholesale follows in
- * a centred column on the dark ground.
+ * The page opens on a choice: retail customer or wholesale buyer (see
+ * ShopChooser). Retail is click and collect: the product as one wide
+ * row, photograph on one side and the way in on the other, with the
+ * three steps of an order beneath. Wholesale is a centred column on the
+ * dark ground. Only the chosen part shows.
  */
 export default function Page() {
-  return (
-    <>
+  const table = (
       <section id="table" className="scroll-mt-24 bg-ivory pb-14 pt-32 sm:pb-28 sm:pt-40">
         <div className="u-wrap">
           <div className="flex items-end justify-between gap-6 border-b border-ink/15 pb-5">
@@ -94,12 +95,13 @@ export default function Page() {
           <p className="mt-6 text-[0.92rem] text-mute">{shop.note}</p>
         </div>
       </section>
-
-      <section id="trade" className="scroll-mt-24 bg-night py-14 text-ivory sm:py-32">
+  );
+  const trade = (
+      <section id="trade" className="scroll-mt-24 bg-night pb-14 pt-16 text-ivory sm:pb-24 sm:pt-28">
         <div className="u-wrap">
           <div className="mx-auto max-w-[46rem] text-center">
             <p className="u-cap text-sand">Wholesale</p>
-            <h2 className="u-serif mt-4 text-[clamp(2.2rem,4.6vw,3.8rem)]">{wholesale.title}</h2>
+            <h1 className="u-serif mt-4 text-[clamp(2.2rem,4.6vw,3.8rem)]">{wholesale.title}</h1>
             <p className="mx-auto mt-5 max-w-[46ch] text-ivory/75">{wholesale.body}</p>
           </div>
           <ul className="mx-auto mt-12 grid max-w-[62rem] gap-px bg-ivory/15 sm:grid-cols-2">
@@ -117,6 +119,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-    </>
   );
+  return <ShopChooser table={table} trade={trade} />;
 }

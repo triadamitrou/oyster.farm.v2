@@ -37,7 +37,7 @@ export default function LinePage({ l }: { l: Line }) {
               {l.species.sizes.map((c, i) => (
                 <Reveal key={c.name} mode="rise" delay={i * 120} className="bg-shell p-8 sm:p-10">
                   <h3 className="u-serif text-[2rem]">{c.name}</h3>
-                  <p className="mt-4 text-ink/60">{c.body}</p>
+                  {c.body ? <p className="mt-4 text-ink/60">{c.body}</p> : null}
                   <p className="u-cap mt-7 text-bronze">Best for</p>
                   <p className="mt-2 text-ink/60">{c.use}</p>
                 </Reveal>

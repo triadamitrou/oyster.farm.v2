@@ -177,7 +177,7 @@ export function BasketView() {
     return (
       <div>
         <p className="text-ink/70">The basket is empty.</p>
-        <Link href="/shop/" className="u-btn mt-7">
+        <Link href="/shop/#table" className="u-btn mt-7">
           Back to the shop
         </Link>
       </div>

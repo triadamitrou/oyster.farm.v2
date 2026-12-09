@@ -212,8 +212,9 @@ export const lines: Line[] = [
       // size. What sets each apart, and what each is best used for, is
       // for the farm to write.
       sizes: [
-        { name: "Large", body: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx", use: "xxxxx xxxxx xxxxx xxxxx xxxxx" },
-        { name: "Small", body: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx", use: "xxxxx xxxxx xxxxx xxxxx xxxxx" },
+        // Large has no description yet: the farm gave only its "best for" line.
+        { name: "Large", body: "", use: "Grilling or baking in the shell. We’ve tried air frying them too which turn out lovely!" },
+        { name: "Small", body: "Delicate, bite-sized Oysters offering a fresh taste of the sea in a smaller shell.", use: "Enjoying raw, served chilled on ice, or as part of a seafood platter." },
       ],
     },
     grown: {
