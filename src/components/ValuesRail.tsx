@@ -150,9 +150,9 @@ export default function ValuesRail({ light = false, diagonal = false }: { light?
             <Image src={v.image} alt="" fill sizes="(min-width:1024px) 27vw, 78vw" className="object-cover opacity-70" />
             <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night via-transparent to-transparent" />
             {/* The caption boxes alternate: a deeper blue, then cream, so each card reads apart from the next. */}
-            <div className={`absolute inset-x-5 bottom-5 p-5 ${(i % values.length) % 2 ? "bg-ivory text-ink" : "bg-[#141c31] text-ivory"}`}>
+            <div className={`absolute inset-x-5 bottom-5 p-5 ${(i % values.length) % 2 ? "bg-[#141c31] text-ivory" : "bg-sea text-night"}`}>
               <h3 className="u-serif text-[1.7rem] italic">{v.title}</h3>
-              <p className={`mt-2 text-[0.92rem] ${(i % values.length) % 2 ? "text-ink/75" : "text-ivory/80"}`}>{v.body}</p>
+              <p className={`mt-2 text-[0.92rem] ${(i % values.length) % 2 ? "text-ivory/80" : "text-night/80"}`}>{v.body}</p>
             </div>
           </article>
         ))}

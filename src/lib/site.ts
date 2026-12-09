@@ -396,9 +396,8 @@ export type ShopItem = {
 };
 
 /**
- * Pack sizes follow how UK sellers usually offer them for collection:
- * oysters by the half dozen and dozen with a size grade, mussels and
- * kelp by weight. They are examples to agree with the farm.
+ * Pack sizes: Oysters in packs of 5, 10, 20, 40 and 100, with a
+ * size grade. Prices are still to come from the farm.
  */
 export const shop: { consumer: ShopItem[]; note: string } = {
   note: "Collection from Portland Harbour. Collection times confirmed with the farm.",
@@ -415,10 +414,11 @@ export const shop: { consumer: ShopItem[]; note: string } = {
       about: "Premium, high-yield Pacific Oysters, grown larger than usual in Portland Harbour and sorted by hand. Sold live, in the shell.",
       care: ["Care and keeping instructions will be provided with the purchase confirmation."],
       packs: [
-        { label: "Half dozen", detail: "6 Oysters", price: null },
-        { label: "One dozen", detail: "12 Oysters", price: null },
-        { label: "Two dozen", detail: "24 Oysters", price: null },
-        { label: "Four dozen", detail: "48 Oysters", price: null },
+        { label: "5 Oysters", price: null },
+        { label: "10 Oysters", price: null },
+        { label: "20 Oysters", price: null },
+        { label: "40 Oysters", price: null },
+        { label: "100 Oysters", price: null },
       ],
     },
   ],

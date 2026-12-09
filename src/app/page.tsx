@@ -81,7 +81,7 @@ export default function Home() {
           <div>
             <p className="u-cap text-sand">Sustainability</p>
             <h2 className="u-serif mt-5 text-[clamp(2.6rem,5vw,4.4rem)]">
-              A natural <span className="italic">recycling system</span>
+              A natural <span className="italic text-sea">recycling system</span>
             </h2>
           </div>
           <div className="lg:pt-12">

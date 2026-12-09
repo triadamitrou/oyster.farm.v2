@@ -60,7 +60,7 @@ export default function Page() {
                     <div className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-3.5">
                       <dt className="u-cap text-[0.7rem] text-bronze">Packs</dt>
                       <dd className="text-right">
-                        {it.packs[0].label} to {it.packs[it.packs.length - 1].label.toLowerCase()}
+                        {it.packs[0].label.split(" ")[0]} to {it.packs[it.packs.length - 1].label}
                       </dd>
                     </div>
                     {it.grades ? (

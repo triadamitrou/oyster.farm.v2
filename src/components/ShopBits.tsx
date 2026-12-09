@@ -37,12 +37,11 @@ const money = (price: number | null, times = 1) => (price === null ? "£xxx" : `
 
 /**
  * The buying panel on a product's page: choose a size where there is
- * one, choose a pack, choose how many, add to the basket.
+ * one, choose a pack, see its price, add to the basket.
  */
 export function BuyBox({ item }: { item: ShopItem }) {
   const [grade, setGrade] = useState(item.grades ? item.grades[Math.min(1, item.grades.length - 1)] : undefined);
   const [pack, setPack] = useState(item.packs[Math.min(1, item.packs.length - 1)].label);
-  const [qty, setQ] = useState(1);
   const [added, setAdded] = useState(false);
   const [open, setOpen] = useState(false);
   const chosen = item.packs.find((p) => p.label === pack)!;
@@ -52,11 +51,6 @@ export function BuyBox({ item }: { item: ShopItem }) {
 
   return (
     <div>
-      {/* The price of the chosen pack, large, before any choices. */}
-      <p className="mb-7 flex items-baseline gap-3 border-y border-ink/15 py-4">
-        <span className="u-serif text-[2.2rem] leading-none tabular-nums">{money(chosen.price)}</span>
-        <span className="text-[0.92rem] text-mute">for {chosen.label.toLowerCase()}</span>
-      </p>
       {item.grades ? (
         <fieldset>
           <legend className="u-cap text-mute">Size</legend>
@@ -127,22 +121,23 @@ export function BuyBox({ item }: { item: ShopItem }) {
           </div>
         </div>
         <div>
-          <p className="u-cap text-mute">Quantity</p>
-          <div className="mt-3">
-            <Stepper value={qty} onChange={setQ} label="How many packs" tall />
-          </div>
+          {/* The price of the chosen pack, beside the pack it belongs to. */}
+          <p className="u-cap text-mute">Price</p>
+          <p aria-live="polite" className="u-serif mt-3 grid h-14 w-28 place-items-center border border-ink/25 text-[1.6rem] tabular-nums sm:w-40">
+            {money(chosen.price)}
+          </p>
         </div>
       </div>
 
       <button
         type="button"
         onClick={() => {
-          addToBasket({ key: item.key, name: item.name, pack, grade, qty });
+          addToBasket({ key: item.key, name: item.name, pack, grade, qty: 1 });
           setAdded(true);
         }}
         className="u-btn mt-4 min-h-[3.75rem] w-full bg-night !text-ivory"
       >
-        Add to basket &ndash; {chosen.price === null && qty > 1 ? `${qty} × £xxx` : money(chosen.price, qty)}
+        Add to basket &ndash; {money(chosen.price)}
       </button>
       <p aria-live="polite" className="mt-2 min-h-[1.5rem] text-[0.92rem]">
         {added ? (
