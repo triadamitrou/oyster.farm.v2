@@ -21,12 +21,12 @@ export default function Page() {
   return (
     <section className="bg-ivory pb-20 pt-36 sm:pb-32 sm:pt-44">
       <div className="u-wrap">
-        <Arc className="mb-5 w-14 text-bronze" />
-        <p className="u-cap text-bronze">Coming soon</p>
+        <Arc className="mx-auto mb-5 w-14 text-bronze" />
+        <p className="u-cap text-center text-bronze">Coming soon</p>
         <Reveal
           as="h1"
           mode="rise"
-          className="u-serif mt-5 max-w-[16ch] text-[clamp(2.6rem,6vw,5rem)]"
+          className="u-serif mx-auto mt-5 max-w-[16ch] text-center text-[clamp(2.6rem,6vw,5rem)]"
         >
           New from the harbour <em className="italic text-bronze">in 2027</em>
         </Reveal>
@@ -34,7 +34,7 @@ export default function Page() {
           as="p"
           mode="rise"
           delay={120}
-          className="mt-6 max-w-[56ch] text-[1.08rem] text-ink/75"
+          className="mx-auto mt-6 max-w-[56ch] text-center text-[1.08rem] text-ink/75"
         >
           As our farm grows, so do our ambitions. From introducing mussels to
           bringing people closer to the waters we farm, we are excited to share

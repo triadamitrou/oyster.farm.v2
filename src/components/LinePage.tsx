@@ -26,10 +26,6 @@ export default function LinePage({ l }: { l: Line }) {
                 <Reveal mode="rise" className="max-w-[52ch] text-[1.12rem] text-ink/80">
                   {l.species.body}
                 </Reveal>
-                <Reveal mode="rise" delay={120} className="mt-10 border-t border-ink/15 pt-6">
-                  <p className="u-cap text-bronze">What makes ours special</p>
-                  <p className="mt-4 max-w-[52ch] text-ink/60">{l.species.special}</p>
-                </Reveal>
               </div>
             </div>
             <p className="u-cap mt-14 text-bronze">Two sizes</p>
@@ -43,6 +39,13 @@ export default function LinePage({ l }: { l: Line }) {
                 </Reveal>
               ))}
             </div>
+            {/* What makes ours special: set apart in a navy box after the two sizes, the label on one side and the words on the other. */}
+            <Reveal mode="rise" className="mt-10 grid gap-5 bg-night p-8 text-ivory sm:mt-14 sm:p-12 lg:grid-cols-12 lg:items-center lg:gap-10">
+              <p className="u-serif text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.1] lg:col-span-4">
+                What makes ours <em className="italic text-sand">special</em>
+              </p>
+              <p className="max-w-[58ch] text-[1.12rem] text-ivory/85 lg:col-span-8">{l.species.special}</p>
+            </Reveal>
           </div>
         </section>
       ) : null}

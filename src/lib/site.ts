@@ -207,13 +207,12 @@ export const lines: Line[] = [
     species: {
       title: "The Pacific Oyster",
       body: "The Pacific Oyster, Crassostrea gigas, is a cupped Oyster: a deep, rounded lower shell with a frilled edge, holding a full, plump meat. It comes from the Pacific coast of Asia, is now the most widely farmed Oyster in the world, and can be enjoyed all year round. It is the one Oyster the farm grows.",
-      special: "xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx xxxxx",
+      special: "Grown in the waters of Portland Harbour, our Oysters benefit from a naturally rich marine environment and our carefully developed farming methods. Together, these create the clean, fresh taste that our customers know and love.",
       // The farm grows the Pacific oyster only, in a large and a small
       // size. What sets each apart, and what each is best used for, is
       // for the farm to write.
       sizes: [
-        // Large has no description yet: the farm gave only its "best for" line.
-        { name: "Large", body: "", use: "Grilling or baking in the shell. We’ve tried air frying them too which turn out lovely!" },
+        { name: "Large", body: "A generous Oyster with room in the shell for a spoonful of garlic butter and scattering of breadcrumbs.", use: "Grilling or baking in the shell. We’ve tried air frying them too which turn out lovely!" },
         { name: "Small", body: "Delicate, bite-sized Oysters offering a fresh taste of the sea in a smaller shell.", use: "Enjoying raw, served chilled on ice, or as part of a seafood platter." },
       ],
     },
