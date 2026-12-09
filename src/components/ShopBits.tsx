@@ -32,6 +32,9 @@ function Stepper({ value, onChange, label, min = 1, tall = false }: { value: num
   );
 }
 
+/** A price in pounds. Where the farm has not set one yet, the stand-in "£xxx" shows where it will sit. */
+const money = (price: number | null, times = 1) => (price === null ? "£xxx" : `£${price * times}`);
+
 /**
  * The buying panel on a product's page: choose a size where there is
  * one, choose a pack, choose how many, add to the basket.
@@ -49,6 +52,11 @@ export function BuyBox({ item }: { item: ShopItem }) {
 
   return (
     <div>
+      {/* The price of the chosen pack, large, before any choices. */}
+      <p className="mb-7 flex items-baseline gap-3 border-y border-ink/15 py-4">
+        <span className="u-serif text-[2.2rem] leading-none tabular-nums">{money(chosen.price)}</span>
+        <span className="text-[0.92rem] text-mute">for {chosen.label.toLowerCase()}</span>
+      </p>
       {item.grades ? (
         <fieldset>
           <legend className="u-cap text-mute">Size</legend>
@@ -67,7 +75,7 @@ export function BuyBox({ item }: { item: ShopItem }) {
       <div className={`grid grid-cols-[1fr_auto] gap-3 ${item.grades ? "mt-7" : ""}`}>
         <div>
           <p className="u-cap text-mute" id={`pack-${item.key}`}>
-            Pack{chosen.price !== null ? <span className="text-ink"> &ndash; £{chosen.price}</span> : null}
+            Pack
           </p>
           <div
             className="relative mt-3"
@@ -110,7 +118,7 @@ export function BuyBox({ item }: { item: ShopItem }) {
                         {p.label}
                         {p.detail ? <span className="opacity-70"> &ndash; {p.detail}</span> : null}
                       </span>
-                      {p.price !== null ? <span className="tabular-nums">£{p.price}</span> : null}
+                      <span className="tabular-nums">{money(p.price)}</span>
                     </button>
                   </li>
                 ))}
@@ -134,9 +142,8 @@ export function BuyBox({ item }: { item: ShopItem }) {
         }}
         className="u-btn mt-4 min-h-[3.75rem] w-full bg-night !text-ivory"
       >
-        Add to basket{chosen.price !== null ? ` \u2013 £${chosen.price * qty}` : ""}
+        Add to basket &ndash; {chosen.price === null && qty > 1 ? `${qty} × £xxx` : money(chosen.price, qty)}
       </button>
-      {chosen.price === null ? <p className="mt-3 text-[0.88rem] text-mute">Price on request, confirmed by the farm before collection.</p> : null}
       <p aria-live="polite" className="mt-2 min-h-[1.5rem] text-[0.92rem]">
         {added ? (
           <>

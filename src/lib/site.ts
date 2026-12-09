@@ -397,7 +397,7 @@ export type ShopItem = {
  * kelp by weight. They are examples to agree with the farm.
  */
 export const shop: { consumer: ShopItem[]; note: string } = {
-  note: "Collection from Portland Harbour. Prices and collection times confirmed with the farm.",
+  note: "Collection from Portland Harbour. Collection times confirmed with the farm.",
   consumer: [
     {
       key: "oysters",

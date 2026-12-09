@@ -122,7 +122,7 @@ export default function Home() {
         </ul>
         <div className="u-wrap mt-10 text-center sm:mt-14">
           <Link href="/coming-soon/" className="u-link u-cap text-[0.76rem] text-ink">
-            Discover what is next &rarr;
+            Discover more of what is coming next &rarr;
           </Link>
         </div>
       </section>

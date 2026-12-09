@@ -70,7 +70,7 @@ export default function Page() {
                     ) : null}
                     <div className="flex items-baseline justify-between gap-6 border-b border-ink/15 py-3.5">
                       <dt className="u-cap text-[0.7rem] text-bronze">Price</dt>
-                      <dd className="text-right">On request</dd>
+                      <dd className="text-right tabular-nums">{it.packs[0].price === null ? "From £xxx" : `From £${it.packs[0].price}`}</dd>
                     </div>
                   </dl>
                   <Link href={`/shop/${it.key}/`} className="u-btn mt-8 w-full bg-night !text-ivory sm:w-auto">
