@@ -41,8 +41,9 @@ export default function LinePage({ l }: { l: Line }) {
             </div>
             {/* What makes ours special: set apart in a navy box after the two sizes, the label on one side and the words on the other. */}
             <Reveal mode="rise" className="mt-10 grid gap-5 bg-night p-8 text-ivory sm:mt-14 sm:p-12 lg:grid-cols-12 lg:items-center lg:gap-10">
-              <p className="u-serif text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.1] lg:col-span-4">
-                What makes ours <em className="italic text-sand">special</em>
+              {/* A soft sea turquoise, kept pale so it sits with the navy and cream. */}
+              <p className="u-serif text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.1] text-sea lg:col-span-4">
+                What makes ours <em className="italic">special</em>
               </p>
               <p className="max-w-[58ch] text-[1.12rem] text-ivory/85 lg:col-span-8">{l.species.special}</p>
             </Reveal>

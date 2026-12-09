@@ -17,6 +17,7 @@
   --color-ivory: #f4f0e8;
   --color-shell: #e9e3d7;
   --color-sand: #e3c29e;
+  --color-sea: #8fc9c4; /* soft sea turquoise, an accent on navy */
   --color-bronze: #8c6a3a;
   --color-ink: #1a2230;
   --color-mute: #6b6a66;
@@ -121,6 +122,15 @@ body {
   .u-btn--light:hover {
     background: var(--color-ivory);
     border-color: var(--color-ivory);
+    color: var(--color-night);
+  }
+  /* The turquoise outline button, for navy grounds. */
+  .u-btn--sea {
+    color: var(--color-sea);
+  }
+  .u-btn--sea:hover {
+    background: var(--color-sea);
+    border-color: var(--color-sea);
     color: var(--color-night);
   }
 
